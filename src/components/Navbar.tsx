@@ -10,17 +10,17 @@ export function BrandLogo({ variant = "dark" }: { variant?: "light" | "dark" }) 
     return (
       <a
         href="#top"
-        className="relative inline-flex items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.22)_0%,rgba(86,197,197,0.08)_50%,transparent_75%)] px-3 py-1 transition-transform duration-200 hover:scale-[1.03] focus:outline-none"
+        className="inline-flex items-center transition-transform duration-200 hover:scale-[1.03] focus:outline-none"
         aria-label="SJ Events Home"
       >
         <Image
-          src="/sj-logo-transparent.png"
+          src="/sj-logo-clean.png"
           alt="SJ Events"
           width={120}
           height={123}
           unoptimized
           priority
-          className="h-12 md:h-14 w-auto object-contain brightness-125 contrast-125 drop-shadow-[0_0_2px_rgba(255,255,255,0.9)] drop-shadow-[0_2px_10px_rgba(86,197,197,0.55)]"
+          className="h-12 md:h-14 w-auto object-contain brightness-110 contrast-110"
         />
       </a>
     );
@@ -33,13 +33,13 @@ export function BrandLogo({ variant = "dark" }: { variant?: "light" | "dark" }) 
       aria-label="SJ Events Home"
     >
       <Image
-        src="/sj-logo-transparent.png"
+        src="/sj-logo-clean.png"
         alt="SJ Events"
         width={120}
         height={123}
         unoptimized
         priority
-        className="h-12 md:h-14 w-auto object-contain"
+        className="h-12 md:h-14 w-auto object-contain brightness-110 contrast-110"
       />
     </a>
   );
