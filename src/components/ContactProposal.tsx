@@ -8,24 +8,27 @@ import {
   Clock,
   ExternalLink,
   CheckCircle2,
-  RotateCcw,
+  Loader2,
   MessageCircle,
 } from "lucide-react";
-import { SERVICES, WHATSAPP_URL, buildWhatsAppUrl } from "@/data/sjEventsData";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  MAP_SHARE_URL,
+  SERVICES,
+  WHATSAPP_URL,
+} from "@/data/sjEventsData";
+import {
+  type InquirySubmissionResult,
+  buildInquiryWhatsAppUrl,
+  isValidEmail,
+  isValidPhone,
+  submitInquiry,
+} from "@/lib/submitInquiry";
+import InquiryHandoffActions from "@/components/InquiryHandoffActions";
 
-export interface ProposalSubmission {
-  name: string;
-  organization: string;
-  email: string;
-  phone: string;
-  serviceType: string;
-  location: string;
-  teamSize: string;
-  budget: string;
-  eventDate: string;
-  referralSource: string;
-  referenceId: string;
-}
+export type ProposalSubmission = InquirySubmissionResult;
 
 interface ContactProposalProps {
   selectedService: string | null;
@@ -33,11 +36,6 @@ interface ContactProposalProps {
   submitted: ProposalSubmission | null;
   onSubmittedChange: (submission: ProposalSubmission | null) => void;
 }
-
-const MAP_SHARE_URL = "https://share.google/ZNSL7SCLgzFWLMe13";
-const CONTACT_PHONE_DISPLAY = "+91 72002 90682";
-const CONTACT_PHONE_TEL = "tel:+917200290682";
-const CONTACT_EMAIL = "Sjeventscrew@gmail.com";
 
 const HEAR_ABOUT_OPTIONS = [
   "Google Search",
@@ -63,36 +61,24 @@ export default function ContactProposal({
   const [eventDate, setEventDate] = useState("");
   const [referralSource, setReferralSource] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const serviceType = selectedService ?? "";
 
-  const consultationWhatsAppHref =
-    name.trim() || company.trim() || locationVenue.trim() || serviceType
-      ? buildWhatsAppUrl(
-          [
-            "Hi SJ Events, I would like to inquire about an event:",
-            name.trim() ? `Name: ${name.trim()}` : "",
-            email.trim() ? `Email: ${email.trim()}` : "",
-            phone.trim()
-              ? `Phone: ${
-                  phone.trim().startsWith("+91")
-                    ? phone.trim()
-                    : `+91 ${phone.trim()}`
-                }`
-              : "",
-            company.trim() ? `Company: ${company.trim()}` : "",
-            locationVenue.trim() ? `Location/Venue: ${locationVenue.trim()}` : "",
-            serviceType ? `Event Type: ${serviceType}` : "",
-            teamSize.trim() ? `Team Size: ${teamSize.trim()}` : "",
-            budget.trim() ? `Budget: ${budget.trim()}` : "",
-            eventDate ? `Preferred Date: ${eventDate}` : "",
-          ]
-            .filter(Boolean)
-            .join("\n")
-        )
-      : WHATSAPP_URL;
+  const consultationWhatsAppHref = buildInquiryWhatsAppUrl({
+    name: name.trim(),
+    email: email.trim(),
+    phone: phone.trim(),
+    company: company.trim(),
+    location: locationVenue.trim(),
+    eventType: serviceType,
+    teamSize: teamSize.trim(),
+    budget: budget.trim(),
+    preferredDate: eventDate,
+    referralSource,
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
 
@@ -110,25 +96,36 @@ export default function ContactProposal({
       return;
     }
 
-    const refId = `SJ-${new Date().getFullYear()}-${Math.floor(
-      1000 + Math.random() * 9000
-    )}`;
+    if (!isValidEmail(email)) {
+      setErrorMsg("Please enter a valid official email address.");
+      return;
+    }
 
-    onSubmittedChange({
-      name: name.trim(),
-      organization: company.trim(),
-      email: email.trim(),
-      phone: phone.trim().startsWith("+91")
-        ? phone.trim()
-        : `+91 ${phone.trim()}`,
-      serviceType,
-      location: locationVenue.trim(),
-      teamSize: teamSize.trim() || "To be discussed",
-      budget: budget.trim() || "To be discussed",
-      eventDate: eventDate || "Flexible / TBD",
-      referralSource: referralSource || "Not specified",
-      referenceId: refId,
-    });
+    if (!isValidPhone(phone)) {
+      setErrorMsg("Please enter a valid phone number (at least 7 digits).");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const result = await submitInquiry({
+        source: "contact-consultation",
+        name,
+        email,
+        phone,
+        company,
+        location: locationVenue,
+        eventType: serviceType,
+        serviceRequired: serviceType,
+        teamSize,
+        budget,
+        preferredDate: eventDate,
+        referralSource,
+      });
+      onSubmittedChange(result);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -377,19 +374,20 @@ export default function ContactProposal({
                     <p className="mt-2 text-base leading-relaxed font-normal text-[#332B52]">
                       Thank you,{" "}
                       <span className="font-bold text-[#261E47]">
-                        {submitted.name}
+                        {submitted.payload.name}
                       </span>
-                      . Our team has received your consultation inquiry and will
-                      reach out within 24 hours.
+                      . Your inquiry summary is ready below—send it directly on
+                      WhatsApp or email for fastest coordination, or await our
+                      callback within 24 hours.
                     </p>
 
                     <div className="mt-6 rounded-2xl border border-[#E5E2F3] bg-[#F7F6FB] p-5 text-left space-y-3 text-sm">
-                      <div className="flex items-center justify-between border-b border-[#E5E2F3] pb-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E2F3] pb-2.5">
                         <span className="text-xs font-bold uppercase tracking-wider text-[#6A4C9C]">
                           Reference ID
                         </span>
                         <span className="tabular-nums font-bold text-[#2B3278]">
-                          {submitted.referenceId}
+                          {submitted.payload.referenceId}
                         </span>
                       </div>
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -398,7 +396,7 @@ export default function ContactProposal({
                             Type of Event
                           </span>
                           <p className="font-semibold text-[#261E47]">
-                            {submitted.serviceType}
+                            {submitted.payload.eventType}
                           </p>
                         </div>
                         <div>
@@ -406,7 +404,16 @@ export default function ContactProposal({
                             Company / Venue
                           </span>
                           <p className="font-semibold text-[#261E47]">
-                            {submitted.organization} • {submitted.location}
+                            {submitted.payload.company} •{" "}
+                            {submitted.payload.location}
+                          </p>
+                        </div>
+                        <div>
+                          <span className="text-xs text-[#6A4C9C]">
+                            Contact Details
+                          </span>
+                          <p className="font-semibold text-[#261E47] break-all">
+                            {submitted.payload.email} • {submitted.payload.phone}
                           </p>
                         </div>
                         <div>
@@ -414,7 +421,8 @@ export default function ContactProposal({
                             Team Size / Budget
                           </span>
                           <p className="font-semibold text-[#261E47]">
-                            {submitted.teamSize} • {submitted.budget}
+                            {submitted.payload.teamSize || "To be discussed"} •{" "}
+                            {submitted.payload.budget || "To be discussed"}
                           </p>
                         </div>
                         <div>
@@ -422,20 +430,26 @@ export default function ContactProposal({
                             Preferred Date
                           </span>
                           <p className="font-semibold text-[#261E47]">
-                            {submitted.eventDate}
+                            {submitted.payload.preferredDate || "Flexible / TBD"}
+                          </p>
+                        </div>
+                        <div>
+                          <span className="text-xs text-[#6A4C9C]">
+                            Referral Source
+                          </span>
+                          <p className="font-semibold text-[#261E47]">
+                            {submitted.payload.referralSource || "Not specified"}
                           </p>
                         </div>
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-5 py-3 text-sm font-semibold text-white transition-all hover:brightness-110 cursor-pointer"
-                    >
-                      <RotateCcw className="h-4 w-4" />
-                      Submit Another Inquiry
-                    </button>
+                    <InquiryHandoffActions
+                      whatsappUrl={submitted.whatsappUrl}
+                      mailtoUrl={submitted.mailtoUrl}
+                      onReset={handleReset}
+                      resetLabel="Submit Another Inquiry"
+                    />
                   </div>
                 ) : (
                   <form
@@ -668,9 +682,17 @@ export default function ContactProposal({
                     <div className="flex flex-col gap-3 sm:flex-row">
                       <button
                         type="submit"
-                        className="flex flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-6 py-4 text-base font-semibold text-white shadow-md shadow-[#2B3278]/20 transition-all duration-200 hover:brightness-110 active:scale-[0.99] cursor-pointer"
+                        disabled={isSubmitting}
+                        className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-6 py-4 text-base font-semibold text-white shadow-md shadow-[#2B3278]/20 transition-all duration-200 hover:brightness-110 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                       >
-                        Get Free Consultation →
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            <span>Submitting Inquiry...</span>
+                          </>
+                        ) : (
+                          "Get Free Consultation →"
+                        )}
                       </button>
                       <a
                         href={consultationWhatsAppHref}

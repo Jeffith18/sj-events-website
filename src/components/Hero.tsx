@@ -4,11 +4,20 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   CheckCircle2,
-  RotateCcw,
   Clock,
+  Loader2,
   MessageCircle,
 } from "lucide-react";
-import { SERVICES, WHATSAPP_URL, buildWhatsAppUrl } from "@/data/sjEventsData";
+import { SERVICES } from "@/data/sjEventsData";
+import {
+  type InquirySubmissionResult,
+  buildInquiryWhatsAppUrl,
+  isValidEmail,
+  isValidPhone,
+  parseContactInput,
+  submitInquiry,
+} from "@/lib/submitInquiry";
+import InquiryHandoffActions from "@/components/InquiryHandoffActions";
 
 /**
  * HERO_SLIDES
@@ -49,7 +58,9 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
   const [name, setName] = useState("");
   const [contactInfo, setContactInfo] = useState("");
   const [quickError, setQuickError] = useState("");
-  const [quickSent, setQuickSent] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionResult, setSubmissionResult] =
+    useState<InquirySubmissionResult | null>(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -58,36 +69,59 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
     return () => clearInterval(timer);
   }, []);
 
-  const handleQuickSubmit = (e: React.FormEvent) => {
+  const handleQuickSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setQuickError("");
-    if (!name.trim() || !contactInfo.trim()) {
-      setQuickError("Please enter your name and email or phone number.");
+
+    const trimmedName = name.trim();
+    const trimmedContact = contactInfo.trim();
+
+    if (!trimmedName || trimmedName.length < 2) {
+      setQuickError("Please enter your full name.");
       return;
     }
-    setQuickSent(true);
+
+    const parsedContact = parseContactInput(trimmedContact);
+    const hasValidContact = parsedContact.email
+      ? isValidEmail(parsedContact.email)
+      : isValidPhone(trimmedContact);
+
+    if (!trimmedContact || !hasValidContact) {
+      setQuickError(
+        "Please enter a valid work email or phone number (at least 7 digits)."
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const result = await submitInquiry({
+        source: "hero-quote",
+        name: trimmedName,
+        email: parsedContact.email,
+        phone: parsedContact.phone,
+        serviceRequired: selectedService ?? "",
+      });
+      setSubmissionResult(result);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetQuickForm = () => {
-    setQuickSent(false);
+    setSubmissionResult(null);
     setName("");
     setContactInfo("");
     setQuickError("");
   };
 
-  const heroWhatsAppHref =
-    name.trim() || contactInfo.trim() || selectedService
-      ? buildWhatsAppUrl(
-          [
-            "Hi SJ Events, I would like to inquire about an event:",
-            name.trim() ? `Name: ${name.trim()}` : "",
-            contactInfo.trim() ? `Contact: ${contactInfo.trim()}` : "",
-            selectedService ? `Service: ${selectedService}` : "",
-          ]
-            .filter(Boolean)
-            .join("\n")
-        )
-      : WHATSAPP_URL;
+  const liveParsedContact = parseContactInput(contactInfo);
+  const heroWhatsAppHref = buildInquiryWhatsAppUrl({
+    name: name.trim(),
+    email: liveParsedContact.email,
+    phone: liveParsedContact.phone,
+    serviceRequired: selectedService ?? "",
+  });
 
   return (
     <section
@@ -173,29 +207,55 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
                 </span>
               </div>
 
-              {quickSent ? (
-                <div className="py-7 text-center">
+              {submissionResult ? (
+                <div className="py-5 text-center">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#56C5C5]/20 text-[#2B3278]">
                     <CheckCircle2 className="h-7 w-7 text-[#4BB5C1]" />
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-[#0F172A]">
+                  <h3 className="mt-3.5 text-lg font-bold text-[#0F172A]">
                     Callback Request Confirmed
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                    Thank you, <strong className="text-[#0F172A]">{name}</strong>.
-                    Our Chennai team will reach out via{" "}
-                    <strong className="text-[#2B3278]">{contactInfo}</strong>{" "}
-                    regarding{" "}
-                    <strong>{selectedService || "your upcoming event"}</strong>.
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    Thank you,{" "}
+                    <strong className="text-[#0F172A]">
+                      {submissionResult.payload.name}
+                    </strong>
+                    . Send your brief straight to our Chennai desk or await our
+                    callback within 24 hours.
                   </p>
-                  <button
-                    type="button"
-                    onClick={resetQuickForm}
-                    className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-200 transition-colors cursor-pointer"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    Send Another Request
-                  </button>
+
+                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-left text-xs space-y-1.5">
+                    <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
+                      <span className="font-bold uppercase tracking-wider text-slate-500">
+                        Ref ID
+                      </span>
+                      <span className="tabular-nums font-bold text-[#2B3278]">
+                        {submissionResult.payload.referenceId}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-slate-500">Contact: </span>
+                      <span className="font-semibold text-[#0F172A]">
+                        {submissionResult.payload.email ||
+                          submissionResult.payload.phone}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-slate-500">Service: </span>
+                      <span className="font-semibold text-[#0F172A]">
+                        {submissionResult.payload.serviceRequired ||
+                          "General Event / Manpower Inquiry"}
+                      </span>
+                    </div>
+                  </div>
+
+                  <InquiryHandoffActions
+                    whatsappUrl={submissionResult.whatsappUrl}
+                    mailtoUrl={submissionResult.mailtoUrl}
+                    onReset={resetQuickForm}
+                    resetLabel="Send Another Request"
+                    compact
+                  />
                 </div>
               ) : (
                 <form
@@ -271,9 +331,17 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
                   <div className="mt-1 space-y-2.5">
                     <button
                       type="submit"
-                      className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-[#2B3278]/20 transition-all duration-200 hover:brightness-110 cursor-pointer"
+                      disabled={isSubmitting}
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-[#2B3278]/20 transition-all duration-200 hover:brightness-110 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                     >
-                      Request Callback →
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          <span>Sending Inquiry...</span>
+                        </>
+                      ) : (
+                        "Request Callback →"
+                      )}
                     </button>
                     <a
                       href={heroWhatsAppHref}

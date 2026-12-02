@@ -278,6 +278,11 @@ export const SERVICE_LOCATIONS = [
   "Karnataka",
 ] as const;
 
+export const CONTACT_PHONE_DISPLAY = "+91 72002 90682";
+export const CONTACT_PHONE_TEL = "tel:+917200290682";
+export const CONTACT_EMAIL = "Sjeventscrew@gmail.com";
+export const MAP_SHARE_URL = "https://share.google/ZNSL7SCLgzFWLMe13";
+
 export const WHATSAPP_URL =
   "https://wa.me/917200290682?text=Hi%20SJ%20Events%2C%20I%20would%20like%20to%20inquire%20about%20an%20event.";
 
