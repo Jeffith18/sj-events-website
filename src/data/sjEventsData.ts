@@ -51,18 +51,18 @@ export interface ClientItem {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "Home", href: "#top" },
-  { label: "About Us", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Achievements", href: "#achievements" },
-  { label: "Clients", href: "#clients" },
-  { label: "Contact", href: "#contact" },
+  { label: "HOME", href: "#top" },
+  { label: "SERVICES", href: "#services" },
+  { label: "ACHIEVEMENTS", href: "#achievements" },
+  { label: "CLIENTS", href: "#clients" },
+  { label: "ABOUT US", href: "#about" },
+  { label: "VISION & MISSION", href: "#vision-mission" },
 ];
 
 export const TRUST_METRICS: TrustMetric[] = [
   {
     value: "9+ Years",
-    label: "Of Experience",
+    label: "Experience",
     detail: "Established in Chennai since 2017",
   },
   {

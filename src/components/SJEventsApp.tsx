@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { ArrowUp } from "lucide-react";
+import React, { useState } from "react";
+import { MessageCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import AboutVisionMission from "@/components/AboutVisionMission";
@@ -20,15 +20,6 @@ export default function SJEventsApp() {
   );
   const [submittedProposal, setSubmittedProposal] =
     useState<ProposalSubmission | null>(null);
-  const [showBackToTop, setShowBackToTop] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setShowBackToTop(window.scrollY > 600);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const handleSelectServiceForQuote = (serviceTitle: string) => {
     setSelectedService(serviceTitle);
@@ -63,15 +54,17 @@ export default function SJEventsApp() {
       </main>
       <Footer />
 
-      {showBackToTop && (
-        <a
-          href="#top"
-          aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-brand-gradient text-white shadow-lg ring-1 ring-white/25 transition-all duration-200 hover:-translate-y-0.5"
-        >
-          <ArrowUp className="h-5 w-5" />
-        </a>
-      )}
+      {/* Floating WhatsApp Quick-Inquiry Button */}
+      <a
+        href="https://wa.me/?text=Hello%20SJ%20Events%2C%20I%20would%20like%20to%20enquire%20about%20event%20management%20and%20manpower%20solutions."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Quick WhatsApp Inquiry"
+        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3.5 text-sm font-bold text-white shadow-xl shadow-emerald-900/25 ring-2 ring-white/80 transition-all duration-200 hover:bg-[#20bd5a] hover:-translate-y-0.5 active:translate-y-0"
+      >
+        <MessageCircle className="h-5 w-5 fill-white/15" />
+        <span className="hidden sm:inline">WhatsApp</span>
+      </a>
     </div>
   );
 }
