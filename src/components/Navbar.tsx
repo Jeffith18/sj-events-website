@@ -10,17 +10,21 @@ export function BrandLogo({ variant = "light" }: { variant?: "light" | "dark" })
     return (
       <a
         href="#top"
-        className="inline-flex items-center rounded-2xl bg-[#F7F6FB] px-3.5 py-1.5 shadow-md ring-1 ring-white/20 transition-transform duration-200 hover:scale-[1.02] focus:outline-none"
+        className="relative inline-flex items-center transition-transform duration-200 hover:scale-[1.02] focus:outline-none"
         aria-label="SJ Events Home"
       >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-4 rounded-full bg-[radial-gradient(circle,rgba(247,246,251,0.92)_0%,rgba(236,233,246,0.55)_45%,transparent_75%)] blur-xl"
+        />
         <Image
-          src="/sj-logo.jpg"
+          src="/sj-logo-transparent.png"
           alt="SJ Events"
           width={120}
-          height={120}
+          height={123}
           unoptimized
           priority
-          className="h-12 md:h-14 w-auto object-contain mix-blend-multiply"
+          className="relative h-12 md:h-14 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]"
         />
       </a>
     );
@@ -33,13 +37,13 @@ export function BrandLogo({ variant = "light" }: { variant?: "light" | "dark" })
       aria-label="SJ Events Home"
     >
       <Image
-        src="/sj-logo.jpg"
+        src="/sj-logo-transparent.png"
         alt="SJ Events"
         width={120}
-        height={120}
+        height={123}
         unoptimized
         priority
-        className="h-12 md:h-14 w-auto object-contain mix-blend-multiply"
+        className="h-12 md:h-14 w-auto object-contain"
       />
     </a>
   );
@@ -86,7 +90,7 @@ export default function Navbar() {
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         isScrolled
           ? "bg-[#F7F6FB]/95 backdrop-blur-md border-b border-[#928AC0]/25 shadow-sm"
-          : "bg-[#F7F6FB]/90 backdrop-blur-sm border-b border-[#928AC0]/20"
+          : "bg-[#F7F6FB]/90 backdrop-blur-md border-b border-[#928AC0]/20"
       }`}
     >
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
