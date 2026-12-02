@@ -44,11 +44,11 @@ export default function SJEventsApp() {
           selectedService={selectedService}
           onSelectServiceForQuote={handleSelectServiceForQuote}
         />
+        <AchievementsShowcase />
+        <ClientsShowcase />
         <PortfolioShowcase
           onSelectServiceForQuote={handleSelectServiceForQuote}
         />
-        <AchievementsShowcase />
-        <ClientsShowcase />
         <ContactProposal
           selectedService={selectedService}
           onServiceChange={setSelectedService}

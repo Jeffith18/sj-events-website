@@ -76,7 +76,7 @@ export default function ClientsShowcase() {
   return (
     <section
       id="clients"
-      className="scroll-mt-20 bg-[#F7F6FB] py-16 sm:py-24 border-b border-[#928AC0]/20 overflow-hidden"
+      className="scroll-mt-20 bg-[#F7F6FB] pt-16 pb-20 sm:pt-24 sm:pb-24 border-b border-[#928AC0]/25 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Subtle Heading */}

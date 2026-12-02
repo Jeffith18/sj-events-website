@@ -108,11 +108,27 @@ export default function PortfolioShowcase({
   return (
     <section
       id="portfolio"
-      className="scroll-mt-20 bg-[#F7F6FB] py-16 sm:py-24 border-b border-[#928AC0]/20"
+      className="scroll-mt-20 relative bg-white pb-16 sm:pb-24 border-b border-[#928AC0]/20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
+      {/* Centered Pill CTA bridging the divider between Client Marquee and Portfolio */}
+      <div className="relative z-20 flex justify-center -translate-y-1/2">
+        <button
+          type="button"
+          onClick={handlePlanEvent}
+          className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-7 py-3.5 font-semibold text-white shadow-lg shadow-[#4BB5C1]/30 ring-4 ring-[#F7F6FB] transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+        >
+          <Calendar className="h-4 w-4 text-[#56C5C5]" />
+          Plan Your Event
+        </button>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 pt-2 sm:px-6 lg:px-8">
+        {/* Subtle Vertical Accent Line + OUR WORK Eyebrow + Heading */}
         <div className="mx-auto max-w-2xl text-center">
+          <div
+            aria-hidden="true"
+            className="mx-auto mb-4 h-8 w-0.5 rounded-full bg-gradient-to-b from-[#4BB5C1] via-[#6A4C9C] to-transparent"
+          />
           <span className="inline-flex items-center gap-2 rounded-full bg-[#E5E2F3] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#2B3278]">
             OUR WORK
           </span>
@@ -127,66 +143,52 @@ export default function PortfolioShowcase({
           </p>
         </div>
 
-        {/* 2x2 Portfolio Grid with Centered "Plan Your Event" Button */}
-        <div className="relative mt-12">
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-10">
-            {PORTFOLIO_ITEMS.map((item) => (
-              <article
-                key={item.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#928AC0]/25 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#56C5C5]/70 hover:shadow-xl"
-              >
-                {/* Event Photo */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#261E47]">
-                  <Image
-                    src={item.imageUrl}
-                    alt={item.title}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14102B]/35 via-transparent to-transparent" />
-                </div>
-
-                {/* Card Content */}
-                <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                  <div>
-                    <span className="inline-flex items-center rounded-full bg-[#56C5C5]/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#2B3278]">
-                      {item.tag}
-                    </span>
-                    <h3 className="mt-3.5 text-xl font-extrabold tracking-tight text-[#261E47] group-hover:text-[#2B3278] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#261E47]/75">
-                      {item.subtitle}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-slate-100">
-                    <button
-                      type="button"
-                      onClick={() => setActiveProject(item)}
-                      className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#2B3278] transition-colors hover:text-[#4BB5C1] cursor-pointer"
-                    >
-                      VIEW PROJECT →
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {/* Centered "Plan Your Event" CTA positioned cleanly across the center of the 2x2 grid on desktop */}
-          <div className="mt-8 flex justify-center md:mt-0 md:pointer-events-none md:absolute md:inset-0 md:items-center md:justify-center md:z-20">
-            <button
-              type="button"
-              onClick={handlePlanEvent}
-              className="pointer-events-auto inline-flex items-center gap-2.5 bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-[#2B3278]/30 ring-4 ring-[#F7F6FB] transition-all duration-200 hover:brightness-110 hover:scale-105 active:scale-100 cursor-pointer"
+        {/* Clean 2x2 Portfolio Grid */}
+        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8">
+          {PORTFOLIO_ITEMS.map((item) => (
+            <article
+              key={item.id}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[#928AC0]/25 bg-[#F7F6FB]/70 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#56C5C5]/70 hover:bg-white hover:shadow-xl"
             >
-              <Calendar className="h-4 w-4 text-[#56C5C5]" />
-              Plan Your Event
-            </button>
-          </div>
+              {/* Event Photo */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#261E47]">
+                <Image
+                  src={item.imageUrl}
+                  alt={item.title}
+                  fill
+                  unoptimized
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14102B]/35 via-transparent to-transparent" />
+              </div>
+
+              {/* Card Content */}
+              <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                <div>
+                  <span className="inline-flex items-center rounded-full bg-[#56C5C5]/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#2B3278]">
+                    {item.tag}
+                  </span>
+                  <h3 className="mt-3.5 text-xl font-extrabold tracking-tight text-[#261E47] group-hover:text-[#2B3278] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#261E47]/75">
+                    {item.subtitle}
+                  </p>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-slate-200/70">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProject(item)}
+                    className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#2B3278] transition-colors hover:text-[#4BB5C1] cursor-pointer"
+                  >
+                    VIEW PROJECT →
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
 
