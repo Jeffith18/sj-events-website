@@ -213,15 +213,19 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
                     <CheckCircle2 className="h-7 w-7 text-[#4BB5C1]" />
                   </div>
                   <h3 className="mt-3.5 text-lg font-bold text-[#0F172A]">
-                    Callback Request Confirmed
+                    {submissionResult.delivered
+                      ? "Callback Request Sent"
+                      : "Callback Request Ready to Send"}
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                     Thank you,{" "}
                     <strong className="text-[#0F172A]">
                       {submissionResult.payload.name}
                     </strong>
-                    . Send your brief straight to our Chennai desk or await our
-                    callback within 24 hours.
+                    .{" "}
+                    {submissionResult.delivered
+                      ? "Your inquiry has been delivered to Sjeventscrew@gmail.com. You can also send a quick copy via WhatsApp below."
+                      : "Click Email or WhatsApp below to send your pre-filled brief directly to our Chennai coordination desk."}
                   </p>
 
                   <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-left text-xs space-y-1.5">

@@ -36,7 +36,7 @@ export default function InquiryHandoffActions({
         }`}
       >
         <MessageCircle className="h-4 w-4 shrink-0" />
-        <span>Send Details on WhatsApp ({CONTACT_PHONE_DISPLAY})</span>
+        <span>Send via WhatsApp ({CONTACT_PHONE_DISPLAY})</span>
       </a>
 
       <a
@@ -46,7 +46,7 @@ export default function InquiryHandoffActions({
         }`}
       >
         <Mail className="h-4 w-4 shrink-0 text-[#4BB5C1]" />
-        <span>Email {CONTACT_EMAIL}</span>
+        <span>Send via Email ({CONTACT_EMAIL})</span>
       </a>
 
       <button

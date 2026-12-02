@@ -38,9 +38,13 @@ export interface InquiryPayload {
   referralSource: string;
 }
 
+export const WEB3FORMS_API_URL = "https://api.web3forms.com/submit";
+export const WEB3FORMS_PLACEHOLDER_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+
 export interface InquirySubmissionResult {
   payload: InquiryPayload;
   delivered: boolean;
+  web3FormsConfigured: boolean;
   endpoint: string;
   whatsappUrl: string;
   mailtoUrl: string;
@@ -162,44 +166,99 @@ export function buildInquiryMailtoUrl(
 }
 
 /**
- * Submits normalized inquiry payload to NEXT_PUBLIC_INQUIRY_WEBHOOK_URL when set,
- * or to the built-in `/api/inquiry` route handler, and prepares WhatsApp + mailto handoff URLs.
+ * Submits normalized inquiry payload via Web3Forms (`https://api.web3forms.com/submit`)
+ * when NEXT_PUBLIC_WEB3FORMS_KEY is configured, records locally via `/api/inquiry`
+ * (or NEXT_PUBLIC_INQUIRY_WEBHOOK_URL), and returns direct WhatsApp + mailto fallback links.
  */
 export async function submitInquiry(
   input: InquiryInput
 ): Promise<InquirySubmissionResult> {
   const payload = createInquiryPayload(input);
-  const endpoint =
+  const accessKey =
+    process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() || WEB3FORMS_PLACEHOLDER_KEY;
+  const web3FormsConfigured =
+    accessKey !== WEB3FORMS_PLACEHOLDER_KEY && accessKey.length > 0;
+  const fallbackEndpoint =
     process.env.NEXT_PUBLIC_INQUIRY_WEBHOOK_URL?.trim() || "/api/inquiry";
 
   const whatsappUrl = buildInquiryWhatsAppUrl(payload);
   const mailtoUrl = buildInquiryMailtoUrl(payload);
   const formattedSummary = formatInquirySummary(payload);
 
-  let delivered = false;
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 6000);
+  const web3FormsBody = {
+    access_key: accessKey,
+    subject: `New SJ Events Inquiry from ${payload.name}`,
+    from_name: "SJ Events Website",
+    ...(payload.email ? { replyto: payload.email } : {}),
+    name: payload.name,
+    email: payload.email,
+    phone: payload.phone,
+    company: payload.company,
+    location: payload.location,
+    service: payload.serviceRequired,
+    eventType: payload.eventType,
+    teamSize: payload.teamSize,
+    budget: payload.budget,
+    preferredDate: payload.preferredDate,
+    referralSource: payload.referralSource,
+    referenceId: payload.referenceId,
+    source: payload.source,
+    timestamp: payload.timestamp,
+  };
 
+  let delivered = false;
+  let endpoint = web3FormsConfigured ? WEB3FORMS_API_URL : fallbackEndpoint;
+
+  const postJsonWithTimeout = async (url: string, body: unknown) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6000);
+    try {
+      return await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  };
+
+  if (web3FormsConfigured) {
+    try {
+      const response = await postJsonWithTimeout(
+        WEB3FORMS_API_URL,
+        web3FormsBody
+      );
+      if (response.ok) {
+        const data = (await response.json().catch(() => null)) as {
+          success?: boolean;
+        } | null;
+        delivered = Boolean(data?.success);
+      }
+    } catch {
+      delivered = false;
+    }
+  }
+
+  // Record locally or forward to custom webhook if configured (non-blocking if static host)
   try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
-      signal: controller.signal,
-    });
-    delivered = response.ok;
+    await postJsonWithTimeout(fallbackEndpoint, payload);
   } catch {
-    delivered = false;
-  } finally {
-    clearTimeout(timeoutId);
+    // Expected on static-only hosts without route handlers
+  }
+
+  if (!web3FormsConfigured && endpoint === WEB3FORMS_API_URL) {
+    endpoint = fallbackEndpoint;
   }
 
   return {
     payload,
     delivered,
+    web3FormsConfigured,
     endpoint,
     whatsappUrl,
     mailtoUrl,

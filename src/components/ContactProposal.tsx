@@ -369,16 +369,19 @@ export default function ContactProposal({
                       <CheckCircle2 className="h-8 w-8 text-[#4BB5C1]" />
                     </div>
                     <h3 className="mt-5 text-2xl font-bold tracking-tight text-[#261E47]">
-                      Consultation Request Confirmed
+                      {submitted.delivered
+                        ? "Consultation Request Sent"
+                        : "Consultation Inquiry Ready to Send"}
                     </h3>
                     <p className="mt-2 text-base leading-relaxed font-normal text-[#332B52]">
                       Thank you,{" "}
                       <span className="font-bold text-[#261E47]">
                         {submitted.payload.name}
                       </span>
-                      . Your inquiry summary is ready below—send it directly on
-                      WhatsApp or email for fastest coordination, or await our
-                      callback within 24 hours.
+                      .{" "}
+                      {submitted.delivered
+                        ? `Your brief has been delivered to ${CONTACT_EMAIL}. You can also share an instant copy via WhatsApp or email below.`
+                        : `Click Send via Email or Send via WhatsApp below to deliver your pre-filled brief straight to ${CONTACT_EMAIL} or ${CONTACT_PHONE_DISPLAY}.`}
                     </p>
 
                     <div className="mt-6 rounded-2xl border border-[#E5E2F3] bg-[#F7F6FB] p-5 text-left space-y-3 text-sm">
