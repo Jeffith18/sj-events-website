@@ -8,11 +8,9 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { BrandLogo } from "@/components/Navbar";
-import { SERVICES } from "@/data/sjEventsData";
+import { SERVICES, WHATSAPP_URL } from "@/data/sjEventsData";
 
 const MAP_SHARE_URL = "https://share.google/ZNSL7SCLgzFWLMe13";
-const WHATSAPP_URL =
-  "https://wa.me/917200290682?text=Hello%20SJ%20Events%2C%20I%20would%20like%20to%20enquire%20about%20event%20management%20and%20manpower%20solutions.";
 
 const FOOTER_QUICK_LINKS = [
   { label: "About Us", href: "#about" },

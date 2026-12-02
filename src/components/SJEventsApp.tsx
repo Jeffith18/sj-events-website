@@ -13,6 +13,7 @@ import ContactProposal, {
   type ProposalSubmission,
 } from "@/components/ContactProposal";
 import Footer from "@/components/Footer";
+import { WHATSAPP_URL } from "@/data/sjEventsData";
 
 export default function SJEventsApp() {
   const [selectedService, setSelectedService] = useState<string | null>(null);
@@ -58,7 +59,7 @@ export default function SJEventsApp() {
 
       {/* Floating WhatsApp Quick-Inquiry Button */}
       <a
-        href="https://wa.me/917200290682?text=Hello%20SJ%20Events%2C%20I%20would%20like%20to%20enquire%20about%20event%20management%20and%20manpower%20solutions."
+        href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Quick WhatsApp Inquiry"

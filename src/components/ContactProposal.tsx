@@ -11,7 +11,7 @@ import {
   RotateCcw,
   MessageCircle,
 } from "lucide-react";
-import { SERVICES } from "@/data/sjEventsData";
+import { SERVICES, WHATSAPP_URL, buildWhatsAppUrl } from "@/data/sjEventsData";
 
 export interface ProposalSubmission {
   name: string;
@@ -38,8 +38,6 @@ const MAP_SHARE_URL = "https://share.google/ZNSL7SCLgzFWLMe13";
 const CONTACT_PHONE_DISPLAY = "+91 72002 90682";
 const CONTACT_PHONE_TEL = "tel:+917200290682";
 const CONTACT_EMAIL = "Sjeventscrew@gmail.com";
-const WHATSAPP_URL =
-  "https://wa.me/917200290682?text=Hello%20SJ%20Events%2C%20I%20would%20like%20to%20book%20a%20free%20event%20consultation.";
 
 const HEAR_ABOUT_OPTIONS = [
   "Google Search",
@@ -67,6 +65,32 @@ export default function ContactProposal({
   const [errorMsg, setErrorMsg] = useState("");
 
   const serviceType = selectedService ?? "";
+
+  const consultationWhatsAppHref =
+    name.trim() || company.trim() || locationVenue.trim() || serviceType
+      ? buildWhatsAppUrl(
+          [
+            "Hi SJ Events, I would like to inquire about an event:",
+            name.trim() ? `Name: ${name.trim()}` : "",
+            email.trim() ? `Email: ${email.trim()}` : "",
+            phone.trim()
+              ? `Phone: ${
+                  phone.trim().startsWith("+91")
+                    ? phone.trim()
+                    : `+91 ${phone.trim()}`
+                }`
+              : "",
+            company.trim() ? `Company: ${company.trim()}` : "",
+            locationVenue.trim() ? `Location/Venue: ${locationVenue.trim()}` : "",
+            serviceType ? `Event Type: ${serviceType}` : "",
+            teamSize.trim() ? `Team Size: ${teamSize.trim()}` : "",
+            budget.trim() ? `Budget: ${budget.trim()}` : "",
+            eventDate ? `Preferred Date: ${eventDate}` : "",
+          ]
+            .filter(Boolean)
+            .join("\n")
+        )
+      : WHATSAPP_URL;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -640,13 +664,24 @@ export default function ContactProposal({
                       </select>
                     </div>
 
-                    {/* Submit CTA */}
-                    <button
-                      type="submit"
-                      className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-6 py-4 text-base font-semibold text-white shadow-md shadow-[#2B3278]/20 transition-all duration-200 hover:brightness-110 active:scale-[0.99] cursor-pointer"
-                    >
-                      Get Free Consultation →
-                    </button>
+                    {/* Submit CTAs */}
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                      <button
+                        type="submit"
+                        className="flex flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-6 py-4 text-base font-semibold text-white shadow-md shadow-[#2B3278]/20 transition-all duration-200 hover:brightness-110 active:scale-[0.99] cursor-pointer"
+                      >
+                        Get Free Consultation →
+                      </button>
+                      <a
+                        href={consultationWhatsAppHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/10 px-5 py-4 text-sm font-bold text-[#15803D] transition-all duration-200 hover:bg-[#25D366] hover:text-white"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        Send via WhatsApp →
+                      </a>
+                    </div>
                   </form>
                 )}
               </div>

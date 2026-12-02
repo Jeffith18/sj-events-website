@@ -277,3 +277,12 @@ export const SERVICE_LOCATIONS = [
   "Kerala",
   "Karnataka",
 ] as const;
+
+export const WHATSAPP_URL =
+  "https://wa.me/917200290682?text=Hi%20SJ%20Events%2C%20I%20would%20like%20to%20inquire%20about%20an%20event.";
+
+export function buildWhatsAppUrl(customMessage?: string): string {
+  const trimmed = customMessage?.trim();
+  if (!trimmed) return WHATSAPP_URL;
+  return `https://wa.me/917200290682?text=${encodeURIComponent(trimmed)}`;
+}

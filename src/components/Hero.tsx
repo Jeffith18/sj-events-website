@@ -6,8 +6,9 @@ import {
   CheckCircle2,
   RotateCcw,
   Clock,
+  MessageCircle,
 } from "lucide-react";
-import { SERVICES } from "@/data/sjEventsData";
+import { SERVICES, WHATSAPP_URL, buildWhatsAppUrl } from "@/data/sjEventsData";
 
 /**
  * HERO_SLIDES
@@ -73,6 +74,20 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
     setContactInfo("");
     setQuickError("");
   };
+
+  const heroWhatsAppHref =
+    name.trim() || contactInfo.trim() || selectedService
+      ? buildWhatsAppUrl(
+          [
+            "Hi SJ Events, I would like to inquire about an event:",
+            name.trim() ? `Name: ${name.trim()}` : "",
+            contactInfo.trim() ? `Contact: ${contactInfo.trim()}` : "",
+            selectedService ? `Service: ${selectedService}` : "",
+          ]
+            .filter(Boolean)
+            .join("\n")
+        )
+      : WHATSAPP_URL;
 
   return (
     <section
@@ -253,12 +268,23 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
                     </select>
                   </div>
 
-                  <button
-                    type="submit"
-                    className="mt-1 flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-[#2B3278]/20 transition-all duration-200 hover:brightness-110 cursor-pointer"
-                  >
-                    Request Callback →
-                  </button>
+                  <div className="mt-1 space-y-2.5">
+                    <button
+                      type="submit"
+                      className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-[#2B3278]/20 transition-all duration-200 hover:brightness-110 cursor-pointer"
+                    >
+                      Request Callback →
+                    </button>
+                    <a
+                      href={heroWhatsAppHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/10 px-5 py-2.5 text-xs font-bold text-[#15803D] transition-all duration-200 hover:bg-[#25D366] hover:text-white"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Send via WhatsApp →
+                    </a>
+                  </div>
                 </form>
               )}
             </div>
