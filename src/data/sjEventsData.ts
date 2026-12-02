@@ -46,8 +46,8 @@ export type ClientCategoryTab =
 export interface ClientItem {
   name: string;
   category: Exclude<ClientCategoryTab, "All">;
-  monogram: string;
-  accentColor: string;
+  logoSrc: string;
+  row: 1 | 2 | 3;
 }
 
 export const NAV_LINKS: NavLink[] = [
@@ -233,46 +233,40 @@ export const CLIENT_TABS: ClientCategoryTab[] = [
 ];
 
 export const CLIENTS: ClientItem[] = [
-  // Academic & Educational Institutions
-  { name: "Vedantu", category: "Academic & Education", monogram: "VE", accentColor: "#E86A58" },
-  { name: "Aakash", category: "Academic & Education", monogram: "AK", accentColor: "#2B3278" },
-  { name: "Allen", category: "Academic & Education", monogram: "AL", accentColor: "#4BB5C1" },
-  { name: "Physics Wallah", category: "Academic & Education", monogram: "PW", accentColor: "#6A4C9C" },
-  { name: "HelloMentor", category: "Academic & Education", monogram: "HM", accentColor: "#56C5C5" },
+  // Row 1: Academic & Government (8)
+  { name: "Vedantu", category: "Academic & Education", logoSrc: "/logos/vedantu.png", row: 1 },
+  { name: "Aakash", category: "Academic & Education", logoSrc: "/logos/aakash.png", row: 1 },
+  { name: "Allen", category: "Academic & Education", logoSrc: "/logos/allen.svg", row: 1 },
+  { name: "Physics Wallah", category: "Academic & Education", logoSrc: "/logos/physics-wallah.svg", row: 1 },
+  { name: "HelloMentor", category: "Academic & Education", logoSrc: "/logos/hellomentor.png", row: 1 },
+  { name: "TASMAC", category: "Government & Public Sector", logoSrc: "/logos/tasmac.gif", row: 1 },
+  { name: "CBSE", category: "Government & Public Sector", logoSrc: "/logos/cbse.svg", row: 1 },
+  { name: "MSME", category: "Government & Public Sector", logoSrc: "/logos/msme.svg", row: 1 },
 
-  // Government & Public Sector
-  { name: "TASMAC", category: "Government & Public Sector", monogram: "TM", accentColor: "#2B3278" },
-  { name: "CBSE", category: "Government & Public Sector", monogram: "CB", accentColor: "#6A4C9C" },
-  { name: "MSME", category: "Government & Public Sector", monogram: "MS", accentColor: "#4BB5C1" },
+  // Row 2: FMCG, F&B & Real Estate (7)
+  { name: "McDonald's", category: "Food & Beverage", logoSrc: "/logos/mcdonalds.svg", row: 2 },
+  { name: "Aashirvaad", category: "Food & Beverage", logoSrc: "/logos/aashirvaad.svg", row: 2 },
+  { name: "KitKat", category: "Food & Beverage", logoSrc: "/logos/kitkat.svg", row: 2 },
+  { name: "Dairy Milk", category: "Food & Beverage", logoSrc: "/logos/dairy-milk.svg", row: 2 },
+  { name: "Casagrand", category: "Construction & Real Estate", logoSrc: "/logos/casagrand.png", row: 2 },
+  { name: "G Square", category: "Construction & Real Estate", logoSrc: "/logos/g-square.webp", row: 2 },
+  { name: "Zion Boleni", category: "Construction & Real Estate", logoSrc: "/logos/zion-boleni.jpg", row: 2 },
 
-  // Food & Beverage Industry
-  { name: "McDonald's", category: "Food & Beverage", monogram: "MD", accentColor: "#E86A58" },
-  { name: "Aashirvaad", category: "Food & Beverage", monogram: "AA", accentColor: "#6A4C9C" },
-  { name: "KitKat", category: "Food & Beverage", monogram: "KK", accentColor: "#E86A58" },
-  { name: "Dairy Milk", category: "Food & Beverage", monogram: "DM", accentColor: "#6A4C9C" },
-
-  // Construction & Real Estate Industry
-  { name: "Zion Boleni", category: "Construction & Real Estate", monogram: "ZB", accentColor: "#2B3278" },
-  { name: "Casagrand", category: "Construction & Real Estate", monogram: "CG", accentColor: "#6A4C9C" },
-  { name: "G Square", category: "Construction & Real Estate", monogram: "GS", accentColor: "#4BB5C1" },
-
-  // CSR & Corporate Clients
-  { name: "Capgemini", category: "Corporate & CSR", monogram: "CP", accentColor: "#4BB5C1" },
-  { name: "Birlasoft", category: "Corporate & CSR", monogram: "BS", accentColor: "#2B3278" },
-  { name: "Max Life", category: "Corporate & CSR", monogram: "ML", accentColor: "#E86A58" },
-  { name: "HDFC", category: "Corporate & CSR", monogram: "HD", accentColor: "#2B3278" },
-  { name: "Lenovo", category: "Corporate & CSR", monogram: "LN", accentColor: "#E86A58" },
-  { name: "Mahindra Club", category: "Corporate & CSR", monogram: "MC", accentColor: "#6A4C9C" },
-
-  // Hospitality, Retail & Lifestyle
-  { name: "OYO", category: "Hospitality, Retail & Lifestyle", monogram: "OY", accentColor: "#E86A58" },
-  { name: "Aura Gold", category: "Hospitality, Retail & Lifestyle", monogram: "AG", accentColor: "#6A4C9C" },
-  { name: "Imagine", category: "Hospitality, Retail & Lifestyle", monogram: "IM", accentColor: "#2B3278" },
-  { name: "Marlboro", category: "Hospitality, Retail & Lifestyle", monogram: "MB", accentColor: "#2B3278" },
-  { name: "Zepto", category: "Hospitality, Retail & Lifestyle", monogram: "ZP", accentColor: "#6A4C9C" },
-  { name: "Solitario", category: "Hospitality, Retail & Lifestyle", monogram: "SL", accentColor: "#4BB5C1" },
-  { name: "Titan", category: "Hospitality, Retail & Lifestyle", monogram: "TT", accentColor: "#2B3278" },
-  { name: "BigBasket", category: "Hospitality, Retail & Lifestyle", monogram: "BB", accentColor: "#56C5C5" },
+  // Row 3: Corporate, CSR, Retail & Hospitality (14)
+  { name: "Capgemini", category: "Corporate & CSR", logoSrc: "/logos/capgemini.svg", row: 3 },
+  { name: "Birlasoft", category: "Corporate & CSR", logoSrc: "/logos/birlasoft.png", row: 3 },
+  { name: "Max Life", category: "Corporate & CSR", logoSrc: "/logos/max-life.svg", row: 3 },
+  { name: "HDFC", category: "Corporate & CSR", logoSrc: "/logos/hdfc.svg", row: 3 },
+  { name: "Lenovo", category: "Corporate & CSR", logoSrc: "/logos/lenovo.svg", row: 3 },
+  { name: "Mahindra Club", category: "Corporate & CSR", logoSrc: "/logos/mahindra-club.svg", row: 3 },
+  { name: "OYO", category: "Hospitality, Retail & Lifestyle", logoSrc: "/logos/oyo.png", row: 3 },
+  { name: "Titan", category: "Hospitality, Retail & Lifestyle", logoSrc: "/logos/titan.png", row: 3 },
+  { name: "Aura Gold", category: "Hospitality, Retail & Lifestyle", logoSrc: "/logos/aura-gold.svg", row: 3 },
+  { name: "Solitario", category: "Hospitality, Retail & Lifestyle", logoSrc: "/logos/solitario.png", row: 3 },
+  { name: "Zepto", category: "Hospitality, Retail & Lifestyle", logoSrc: "/logos/zepto.svg", row: 3 },
+  { name: "BigBasket", category: "Hospitality, Retail & Lifestyle", logoSrc: "/logos/bigbasket.svg", row: 3 },
+  { name: "Imagine", category: "Hospitality, Retail & Lifestyle", logoSrc: "/logos/imagine.png", row: 3 },
+  { name: "Marlboro", category: "Hospitality, Retail & Lifestyle", logoSrc: "/logos/marlboro.svg", row: 3 },
 ];
 
 export const SERVICE_LOCATIONS = [
