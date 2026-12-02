@@ -5,10 +5,9 @@ import Image from "next/image";
 import {
   CheckCircle2,
   RotateCcw,
-  ShieldCheck,
   Clock,
 } from "lucide-react";
-import { SERVICES, TRUST_METRICS } from "@/data/sjEventsData";
+import { SERVICES } from "@/data/sjEventsData";
 
 /**
  * HERO_SLIDES
@@ -110,12 +109,7 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
           <div className="lg:col-span-7 animate-fade-in-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#56C5C5]/40 bg-[#121024]/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#56C5C5] backdrop-blur-sm">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Est. 2017 • Chennai • Tamil Nadu • Kerala • Karnataka
-            </div>
-
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
               Trusted{" "}
               <span className="text-[#56C5C5]">
                 Event Management &amp; Manpower
@@ -143,20 +137,6 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
               >
                 Explore Services
               </a>
-            </div>
-
-            {/* Key Trust Metrics Strip */}
-            <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 border-t border-white/15 pt-7">
-              {TRUST_METRICS.map((metric) => (
-                <div key={metric.label} className="pr-2">
-                  <div className="font-mono text-xl font-extrabold tracking-tight text-[#56C5C5] sm:text-2xl">
-                    {metric.value}
-                  </div>
-                  <div className="mt-0.5 text-xs font-semibold text-white/90 sm:text-sm">
-                    {metric.label}
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
 
