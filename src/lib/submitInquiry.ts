@@ -39,11 +39,11 @@ export interface InquiryPayload {
 }
 
 export const WEB3FORMS_API_URL = "https://api.web3forms.com/submit";
-export const WEB3FORMS_PLACEHOLDER_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
 
 export interface InquirySubmissionResult {
   payload: InquiryPayload;
   delivered: boolean;
+  errorMessage: string;
   web3FormsConfigured: boolean;
   endpoint: string;
   whatsappUrl: string;
@@ -166,18 +166,17 @@ export function buildInquiryMailtoUrl(
 }
 
 /**
- * Submits normalized inquiry payload via Web3Forms (`https://api.web3forms.com/submit`)
- * when NEXT_PUBLIC_WEB3FORMS_KEY is configured, records locally via `/api/inquiry`
- * (or NEXT_PUBLIC_INQUIRY_WEBHOOK_URL), and returns direct WhatsApp + mailto fallback links.
+ * Submits normalized inquiry payload automatically via Web3Forms (`https://api.web3forms.com/submit`)
+ * using `process.env.NEXT_PUBLIC_WEB3FORMS_KEY`, records locally via `/api/inquiry` when available,
+ * and returns direct WhatsApp + mailto fallback links plus any delivery error message.
  */
 export async function submitInquiry(
   input: InquiryInput
 ): Promise<InquirySubmissionResult> {
   const payload = createInquiryPayload(input);
-  const accessKey =
-    process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() || WEB3FORMS_PLACEHOLDER_KEY;
+  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() || "";
   const web3FormsConfigured =
-    accessKey !== WEB3FORMS_PLACEHOLDER_KEY && accessKey.length > 0;
+    accessKey.length > 0 && accessKey !== "YOUR_WEB3FORMS_ACCESS_KEY";
   const fallbackEndpoint =
     process.env.NEXT_PUBLIC_INQUIRY_WEBHOOK_URL?.trim() || "/api/inquiry";
 
@@ -187,7 +186,7 @@ export async function submitInquiry(
 
   const web3FormsBody = {
     access_key: accessKey,
-    subject: `New SJ Events Inquiry from ${payload.name}`,
+    subject: `New SJ Events Inquiry (${payload.referenceId}) from ${payload.name}`,
     from_name: "SJ Events Website",
     ...(payload.email ? { replyto: payload.email } : {}),
     name: payload.name,
@@ -196,22 +195,20 @@ export async function submitInquiry(
     company: payload.company,
     location: payload.location,
     service: payload.serviceRequired,
-    eventType: payload.eventType,
     teamSize: payload.teamSize,
     budget: payload.budget,
     preferredDate: payload.preferredDate,
     referralSource: payload.referralSource,
     referenceId: payload.referenceId,
-    source: payload.source,
-    timestamp: payload.timestamp,
   };
 
   let delivered = false;
-  let endpoint = web3FormsConfigured ? WEB3FORMS_API_URL : fallbackEndpoint;
+  let errorMessage = "";
+  const endpoint = web3FormsConfigured ? WEB3FORMS_API_URL : fallbackEndpoint;
 
   const postJsonWithTimeout = async (url: string, body: unknown) => {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 6000);
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
     try {
       return await fetch(url, {
         method: "POST",
@@ -227,20 +224,32 @@ export async function submitInquiry(
     }
   };
 
-  if (web3FormsConfigured) {
+  if (!web3FormsConfigured) {
+    errorMessage =
+      "Automatic email delivery is not configured yet (NEXT_PUBLIC_WEB3FORMS_KEY is missing). Please click Send via Email or Send via WhatsApp below so your inquiry reaches our Chennai desk immediately.";
+  } else {
     try {
       const response = await postJsonWithTimeout(
         WEB3FORMS_API_URL,
         web3FormsBody
       );
-      if (response.ok) {
-        const data = (await response.json().catch(() => null)) as {
-          success?: boolean;
-        } | null;
-        delivered = Boolean(data?.success);
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
+
+      if (response.ok && data?.success) {
+        delivered = true;
+      } else {
+        delivered = false;
+        errorMessage =
+          data?.message ||
+          "We could not complete automatic email delivery right now. Please use Send via Email or Send via WhatsApp below.";
       }
     } catch {
       delivered = false;
+      errorMessage =
+        "Network error while sending automatic email. Please use Send via Email or Send via WhatsApp below.";
     }
   }
 
@@ -251,13 +260,10 @@ export async function submitInquiry(
     // Expected on static-only hosts without route handlers
   }
 
-  if (!web3FormsConfigured && endpoint === WEB3FORMS_API_URL) {
-    endpoint = fallbackEndpoint;
-  }
-
   return {
     payload,
     delivered,
+    errorMessage,
     web3FormsConfigured,
     endpoint,
     whatsappUrl,

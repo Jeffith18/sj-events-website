@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import {
+  AlertCircle,
   MapPin,
   Phone,
   Mail,
@@ -365,13 +366,23 @@ export default function ContactProposal({
               <div className="p-6 sm:p-8">
                 {submitted ? (
                   <div className="py-6 text-center sm:text-left">
-                    <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#56C5C5]/20 text-[#2B3278]">
-                      <CheckCircle2 className="h-8 w-8 text-[#4BB5C1]" />
+                    <div
+                      className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${
+                        submitted.delivered
+                          ? "bg-[#56C5C5]/20 text-[#2B3278]"
+                          : "bg-amber-100 text-amber-700"
+                      }`}
+                    >
+                      {submitted.delivered ? (
+                        <CheckCircle2 className="h-8 w-8 text-[#4BB5C1]" />
+                      ) : (
+                        <AlertCircle className="h-8 w-8 text-amber-600" />
+                      )}
                     </div>
                     <h3 className="mt-5 text-2xl font-bold tracking-tight text-[#261E47]">
                       {submitted.delivered
-                        ? "Consultation Request Sent"
-                        : "Consultation Inquiry Ready to Send"}
+                        ? "Callback Request Sent!"
+                        : "Direct Email Delivery Needs Action"}
                     </h3>
                     <p className="mt-2 text-base leading-relaxed font-normal text-[#332B52]">
                       Thank you,{" "}
@@ -380,9 +391,18 @@ export default function ContactProposal({
                       </span>
                       .{" "}
                       {submitted.delivered
-                        ? `Your brief has been delivered to ${CONTACT_EMAIL}. You can also share an instant copy via WhatsApp or email below.`
-                        : `Click Send via Email or Send via WhatsApp below to deliver your pre-filled brief straight to ${CONTACT_EMAIL} or ${CONTACT_PHONE_DISPLAY}.`}
+                        ? `Your consultation inquiry has been delivered to our Chennai desk (${CONTACT_EMAIL}). You can also send a quick copy via WhatsApp below.`
+                        : `Use Send via Email or Send via WhatsApp below to deliver your pre-filled brief straight to ${CONTACT_EMAIL} or ${CONTACT_PHONE_DISPLAY}.`}
                     </p>
+
+                    {!submitted.delivered && submitted.errorMessage && (
+                      <div
+                        role="alert"
+                        className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-left text-xs font-semibold text-amber-900"
+                      >
+                        {submitted.errorMessage}
+                      </div>
+                    )}
 
                     <div className="mt-6 rounded-2xl border border-[#E5E2F3] bg-[#F7F6FB] p-5 text-left space-y-3 text-sm">
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E2F3] pb-2.5">
@@ -451,7 +471,12 @@ export default function ContactProposal({
                       whatsappUrl={submitted.whatsappUrl}
                       mailtoUrl={submitted.mailtoUrl}
                       onReset={handleReset}
-                      resetLabel="Submit Another Inquiry"
+                      resetLabel={
+                        submitted.delivered
+                          ? "Submit Another Inquiry"
+                          : "Edit & Retry"
+                      }
+                      showEmailFallback={!submitted.delivered}
                     />
                   </div>
                 ) : (
@@ -691,7 +716,7 @@ export default function ContactProposal({
                         {isSubmitting ? (
                           <>
                             <Loader2 className="h-4 w-4 animate-spin" />
-                            <span>Submitting Inquiry...</span>
+                            <span>Sending...</span>
                           </>
                         ) : (
                           "Get Free Consultation →"

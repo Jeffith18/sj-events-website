@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import {
+  AlertCircle,
   CheckCircle2,
   Clock,
   Loader2,
@@ -209,24 +210,57 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
 
               {submissionResult ? (
                 <div className="py-5 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#56C5C5]/20 text-[#2B3278]">
-                    <CheckCircle2 className="h-7 w-7 text-[#4BB5C1]" />
+                  <div
+                    className={`mx-auto flex h-12 w-12 items-center justify-center rounded-2xl ${
+                      submissionResult.delivered
+                        ? "bg-[#56C5C5]/20 text-[#2B3278]"
+                        : "bg-amber-100 text-amber-700"
+                    }`}
+                  >
+                    {submissionResult.delivered ? (
+                      <CheckCircle2 className="h-7 w-7 text-[#4BB5C1]" />
+                    ) : (
+                      <AlertCircle className="h-7 w-7 text-amber-600" />
+                    )}
                   </div>
                   <h3 className="mt-3.5 text-lg font-bold text-[#0F172A]">
                     {submissionResult.delivered
-                      ? "Callback Request Sent"
-                      : "Callback Request Ready to Send"}
+                      ? "Callback Request Sent!"
+                      : "Email Delivery Needs Action"}
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    Thank you,{" "}
-                    <strong className="text-[#0F172A]">
-                      {submissionResult.payload.name}
-                    </strong>
-                    .{" "}
-                    {submissionResult.delivered
-                      ? "Your inquiry has been delivered to Sjeventscrew@gmail.com. You can also send a quick copy via WhatsApp below."
-                      : "Click Email or WhatsApp below to send your pre-filled brief directly to our Chennai coordination desk."}
+                    {submissionResult.delivered ? (
+                      <>
+                        Thank you,{" "}
+                        <strong className="text-[#0F172A]">
+                          {submissionResult.payload.name}
+                        </strong>
+                        . Your inquiry has been delivered to our Chennai desk (
+                        <strong className="text-[#2B3278]">
+                          Sjeventscrew@gmail.com
+                        </strong>
+                        ).
+                      </>
+                    ) : (
+                      <>
+                        Thank you,{" "}
+                        <strong className="text-[#0F172A]">
+                          {submissionResult.payload.name}
+                        </strong>
+                        . Use the buttons below to send your pre-filled brief
+                        immediately.
+                      </>
+                    )}
                   </p>
+
+                  {!submissionResult.delivered && submissionResult.errorMessage && (
+                    <div
+                      role="alert"
+                      className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-left text-xs font-medium text-amber-900"
+                    >
+                      {submissionResult.errorMessage}
+                    </div>
+                  )}
 
                   <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-left text-xs space-y-1.5">
                     <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
@@ -257,7 +291,12 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
                     whatsappUrl={submissionResult.whatsappUrl}
                     mailtoUrl={submissionResult.mailtoUrl}
                     onReset={resetQuickForm}
-                    resetLabel="Send Another Request"
+                    resetLabel={
+                      submissionResult.delivered
+                        ? "Send Another Request"
+                        : "Edit & Retry"
+                    }
+                    showEmailFallback={!submissionResult.delivered}
                     compact
                   />
                 </div>
@@ -341,7 +380,7 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
                       {isSubmitting ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" />
-                          <span>Sending Inquiry...</span>
+                          <span>Sending...</span>
                         </>
                       ) : (
                         "Request Callback →"

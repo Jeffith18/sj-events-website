@@ -10,6 +10,7 @@ interface InquiryHandoffActionsProps {
   onReset: () => void;
   resetLabel: string;
   compact?: boolean;
+  showEmailFallback?: boolean;
 }
 
 export default function InquiryHandoffActions({
@@ -18,6 +19,7 @@ export default function InquiryHandoffActions({
   onReset,
   resetLabel,
   compact = false,
+  showEmailFallback = true,
 }: InquiryHandoffActionsProps) {
   return (
     <div
@@ -39,15 +41,17 @@ export default function InquiryHandoffActions({
         <span>Send via WhatsApp ({CONTACT_PHONE_DISPLAY})</span>
       </a>
 
-      <a
-        href={mailtoUrl}
-        className={`inline-flex items-center justify-center gap-2 rounded-xl border border-[#2B3278]/20 bg-[#F7F6FB] font-semibold text-[#2B3278] transition-colors hover:border-[#4BB5C1] hover:bg-[#ECE9F6] ${
-          compact ? "w-full px-4 py-2.5 text-xs" : "px-5 py-3 text-sm"
-        }`}
-      >
-        <Mail className="h-4 w-4 shrink-0 text-[#4BB5C1]" />
-        <span>Send via Email ({CONTACT_EMAIL})</span>
-      </a>
+      {showEmailFallback && (
+        <a
+          href={mailtoUrl}
+          className={`inline-flex items-center justify-center gap-2 rounded-xl border border-[#2B3278]/20 bg-[#F7F6FB] font-semibold text-[#2B3278] transition-colors hover:border-[#4BB5C1] hover:bg-[#ECE9F6] ${
+            compact ? "w-full px-4 py-2.5 text-xs" : "px-5 py-3 text-sm"
+          }`}
+        >
+          <Mail className="h-4 w-4 shrink-0 text-[#4BB5C1]" />
+          <span>Send via Email ({CONTACT_EMAIL})</span>
+        </a>
+      )}
 
       <button
         type="button"
