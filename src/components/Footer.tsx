@@ -16,8 +16,8 @@ export default function Footer() {
               management and large-scale manpower solutions across Tamil Nadu,
               Kerala, and Karnataka.
             </p>
-            <div className="mt-5 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#3B3166]/80 px-3.5 py-2 text-xs font-semibold text-[#E86A58]">
-              <MapPin className="h-3.5 w-3.5 text-[#E86A58]" />
+            <div className="mt-5 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#3B3166]/80 px-3.5 py-2 text-xs font-semibold text-[#56C5C5]">
+              <MapPin className="h-3.5 w-3.5 text-[#56C5C5]" />
               HQ: Chennai, Tamil Nadu
             </div>
           </div>
@@ -32,7 +32,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center gap-1 text-[#ECE9F6]/75 transition-colors hover:text-[#E86A58]"
+                    className="inline-flex items-center gap-1 text-[#ECE9F6]/75 transition-colors hover:text-[#56C5C5]"
                   >
                     {link.label}
                   </a>
@@ -41,7 +41,7 @@ export default function Footer() {
               <li>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-1 font-bold text-[#E86A58] transition-colors hover:text-[#E86A58]"
+                  className="inline-flex items-center gap-1 font-bold text-[#56C5C5] transition-colors hover:text-[#56C5C5]"
                 >
                   Request a Free Quote
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -66,7 +66,7 @@ export default function Footer() {
                     key={region}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#3B3166]/80 px-3 py-1.5 text-xs font-semibold text-white"
                   >
-                    <Globe className="h-3 w-3 text-[#E86A58]" />
+                    <Globe className="h-3 w-3 text-[#56C5C5]" />
                     {region}
                   </span>
                 )

@@ -109,8 +109,8 @@ export default function Navbar() {
                 href={link.href}
                 className={`relative rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                   isActive
-                    ? "bg-red-50 text-[#E86A58]"
-                    : "text-[#1E293B] hover:bg-slate-100 hover:text-[#0F172A]"
+                    ? "bg-[#56C5C5]/20 text-[#2B3278]"
+                    : "text-[#1E293B] hover:bg-slate-100 hover:text-[#2B3278]"
                 }`}
               >
                 {link.label}
@@ -119,14 +119,14 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Primary Reddish-Orange CTA */}
+        {/* Primary Cyan/Teal Brand CTA */}
         <div className="hidden lg:flex items-center gap-3">
           <a
             href="#contact"
-            className="group inline-flex items-center gap-2 rounded-xl bg-[#E86A58] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-red-500/20 transition-all duration-200 hover:bg-red-600 hover:-translate-y-0.5 active:translate-y-0"
+            className="group inline-flex items-center gap-2 rounded-xl bg-brand-gradient bg-brand-gradient-hover px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#2B3278]/20 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
           >
             Get a Free Quote
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4 text-[#56C5C5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white" />
           </a>
         </div>
 
@@ -151,7 +151,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-semibold text-[#1E293B] transition-colors hover:bg-red-50 hover:text-[#E86A58]"
+                className="rounded-xl px-4 py-3 text-base font-semibold text-[#1E293B] transition-colors hover:bg-[#ECE9F6] hover:text-[#2B3278]"
               >
                 {link.label}
               </a>
@@ -160,10 +160,10 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E86A58] px-5 py-3 text-base font-bold text-white shadow-sm hover:bg-red-600"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-gradient bg-brand-gradient-hover px-5 py-3 text-base font-bold text-white shadow-sm"
               >
                 Get a Free Quote
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 text-[#56C5C5]" />
               </a>
             </div>
           </nav>
