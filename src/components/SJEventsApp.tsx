@@ -40,10 +40,13 @@ export default function SJEventsApp() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-[#F7F6FB] text-[#261E47]">
       <Navbar />
       <main className="flex-1">
-        <Hero />
+        <Hero
+          selectedService={selectedService}
+          onServiceChange={setSelectedService}
+        />
         <AboutVisionMission />
         <ServicesGrid
           selectedService={selectedService}
@@ -64,7 +67,7 @@ export default function SJEventsApp() {
         <a
           href="#top"
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#0F172A] text-[#F59E0B] shadow-lg ring-1 ring-[#D97706]/50 transition-all duration-200 hover:bg-[#D97706] hover:text-white hover:-translate-y-0.5"
+          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-brand-gradient text-white shadow-lg ring-1 ring-white/25 transition-all duration-200 hover:-translate-y-0.5"
         >
           <ArrowUp className="h-5 w-5" />
         </a>

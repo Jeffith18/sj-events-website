@@ -10,7 +10,7 @@ import {
   Shield,
   Handshake,
 } from "lucide-react";
-import { VISION_MISSION } from "@/data/sjEventsData";
+import { ABOUT_COPY, VISION_MISSION } from "@/data/sjEventsData";
 
 export default function AboutVisionMission() {
   const [activeFocus, setActiveFocus] = useState<"vision" | "mission">("vision");
@@ -18,93 +18,88 @@ export default function AboutVisionMission() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 bg-[#F8FAFC] py-16 sm:py-24 border-b border-slate-200/70"
+      className="scroll-mt-20 bg-[#F7F6FB] py-16 sm:py-24 border-b border-[#928AC0]/20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* About Us Row */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-100/80 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#B45309]">
-              <Building className="h-3.5 w-3.5 text-[#D97706]" />
-              About SJ Events
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#E5E2F3] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#2B3278]">
+              <Building className="h-3.5 w-3.5 text-[#6A4C9C]" />
+              {ABOUT_COPY.eyebrow}
             </div>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
-              From Specialized Manpower in Chennai to a{" "}
-              <span className="text-[#D97706]">South India Event Powerhouse</span>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#261E47] sm:text-4xl">
+              {ABOUT_COPY.headingPrefix}{" "}
+              <span className="text-brand-gradient">
+                {ABOUT_COPY.headingHighlight}
+              </span>
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
-              Founded in 2017 in Chennai, SJ Events began as a specialized
-              manpower deployment agency built on discipline, accountability, and
-              on-ground reliability. Over nine years, we have evolved into a
-              full-service event management and manpower powerhouse—delivering
-              high-stakes operations for leading corporates, premier academic
-              institutions, and State &amp; Central Government projects across
-              Tamil Nadu, Kerala, and Karnataka.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Whether orchestrating a multi-city brand activation, managing 250+
-              examination personnel with zero-error compliance, or executing a
-              flagship corporate summit, we pair meticulous planning with
-              well-trained people on the ground.
-            </p>
+            {ABOUT_COPY.paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className={`${
+                  index === 0 ? "mt-5 text-base sm:text-lg" : "mt-4 text-base"
+                } leading-relaxed text-[#261E47]/80`}
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
 
-          {/* Regional Coverage & Evolution Highlight Card */}
+          {/* Regional Coverage & Capabilities Card */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#D97706]">
-                    Regional Footprint
-                  </span>
-                  <h3 className="mt-1 text-xl font-bold text-[#0F172A]">
-                    Built in Chennai. Trusted Across South India.
-                  </h3>
-                </div>
+            <div className="rounded-2xl border border-[#928AC0]/30 bg-[#E5E2F3]/65 p-6 sm:p-8 shadow-xs">
+              <div className="border-b border-[#928AC0]/25 pb-4">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#6A4C9C]">
+                  Regional Footprint
+                </span>
+                <h3 className="mt-1 text-xl font-bold text-[#261E47]">
+                  Built in Chennai. Trusted Across South India.
+                </h3>
               </div>
 
               <div className="mt-5 space-y-4">
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0F172A] text-[#F59E0B]">
+                <div className="flex items-start gap-3.5 rounded-xl bg-white/80 p-3.5 border border-[#928AC0]/20">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white">
                     <MapPin className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#0F172A]">
+                    <h4 className="text-sm font-bold text-[#261E47]">
                       Headquarters — Chennai, Tamil Nadu
                     </h4>
-                    <p className="text-xs leading-relaxed text-slate-500 mt-0.5">
-                      Central command for talent recruitment, supervisor training,
-                      and rapid statewide mobilization.
+                    <p className="text-xs leading-relaxed text-[#261E47]/70 mt-0.5">
+                      Central hub for talent mobilization, supervisor briefing,
+                      and rapid statewide deployment.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-[#D97706] ring-1 ring-amber-200">
+                <div className="flex items-start gap-3.5 rounded-xl bg-white/80 p-3.5 border border-[#928AC0]/20">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#56C5C5]/20 text-[#2B3278]">
                     <Shield className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#0F172A]">
-                      Tri-State Operational Network
+                    <h4 className="text-sm font-bold text-[#261E47]">
+                      Tamil Nadu, Kerala &amp; Karnataka
                     </h4>
-                    <p className="text-xs leading-relaxed text-slate-500 mt-0.5">
-                      Seamless multi-location execution across Tamil Nadu, Kerala,
-                      and Karnataka with consistent quality standards.
+                    <p className="text-xs leading-relaxed text-[#261E47]/70 mt-0.5">
+                      Consistent event production and manpower quality across
+                      major South Indian cities.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-[#D97706] ring-1 ring-amber-200">
+                <div className="flex items-start gap-3.5 rounded-xl bg-white/80 p-3.5 border border-[#928AC0]/20">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E86A58]/15 text-[#E86A58]">
                     <Handshake className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#0F172A]">
-                      Public, Academic &amp; Enterprise Ready
+                    <h4 className="text-sm font-bold text-[#261E47]">
+                      Corporate, Academic &amp; Govt Projects
                     </h4>
-                    <p className="text-xs leading-relaxed text-slate-500 mt-0.5">
-                      Proven track record across Fortune 500 corporates, national
-                      testing bodies, and government departments.
+                    <p className="text-xs leading-relaxed text-[#261E47]/70 mt-0.5">
+                      Proven across weddings, corporate conferences, national
+                      exams, and State &amp; Central Government initiatives.
                     </p>
                   </div>
                 </div>
@@ -117,17 +112,18 @@ export default function AboutVisionMission() {
         <div id="vision-mission" className="scroll-mt-24 mt-16 sm:mt-20">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#D97706]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#6A4C9C]">
                 Purpose &amp; Direction
               </span>
-              <h3 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
-                Our Vision &amp; Mission
+              <h3 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#261E47] sm:text-3xl">
+                Our Vision &amp;{" "}
+                <span className="text-brand-gradient">Mission</span>
               </h3>
             </div>
 
             {/* Interactive Toggle Pills */}
             <div
-              className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-xs self-start sm:self-auto"
+              className="inline-flex rounded-2xl border border-[#928AC0]/30 bg-white p-1 shadow-xs self-start sm:self-auto"
               role="tablist"
               aria-label="Highlight Vision or Mission"
             >
@@ -136,13 +132,13 @@ export default function AboutVisionMission() {
                 role="tab"
                 aria-selected={activeFocus === "vision"}
                 onClick={() => setActiveFocus("vision")}
-                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all duration-200 ${
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${
                   activeFocus === "vision"
-                    ? "bg-[#0F172A] text-white shadow-xs"
-                    : "text-slate-600 hover:text-[#0F172A]"
+                    ? "bg-[#56C5C5] text-[#261E47] shadow-xs"
+                    : "text-[#261E47]/70 hover:text-[#261E47]"
                 }`}
               >
-                <Compass className="h-3.5 w-3.5 text-[#F59E0B]" />
+                <Compass className="h-3.5 w-3.5" />
                 Our Vision
               </button>
               <button
@@ -150,13 +146,13 @@ export default function AboutVisionMission() {
                 role="tab"
                 aria-selected={activeFocus === "mission"}
                 onClick={() => setActiveFocus("mission")}
-                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all duration-200 ${
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${
                   activeFocus === "mission"
-                    ? "bg-[#0F172A] text-white shadow-xs"
-                    : "text-slate-600 hover:text-[#0F172A]"
+                    ? "bg-[#56C5C5] text-[#261E47] shadow-xs"
+                    : "text-[#261E47]/70 hover:text-[#261E47]"
                 }`}
               >
-                <Target className="h-3.5 w-3.5 text-[#F59E0B]" />
+                <Target className="h-3.5 w-3.5" />
                 Our Mission
               </button>
             </div>
@@ -169,16 +165,16 @@ export default function AboutVisionMission() {
               onMouseEnter={() => setActiveFocus("vision")}
               className={`group cursor-pointer rounded-2xl p-7 sm:p-8 transition-all duration-300 ${
                 activeFocus === "vision"
-                  ? "bg-[#0F172A] text-white ring-2 ring-[#D97706] shadow-xl -translate-y-1"
-                  : "bg-white text-[#0F172A] border border-slate-200 shadow-xs hover:border-[#D97706]/50"
+                  ? "bg-twilight-network text-white ring-2 ring-[#56C5C5] shadow-xl -translate-y-1"
+                  : "bg-[#E5E2F3]/70 text-[#261E47] border border-[#928AC0]/35 hover:border-[#6A4C9C]/60"
               }`}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div
                   className={`flex h-12 w-12 items-center justify-center rounded-xl transition-colors ${
                     activeFocus === "vision"
-                      ? "bg-[#D97706] text-white"
-                      : "bg-amber-50 text-[#D97706] ring-1 ring-amber-200"
+                      ? "bg-[#56C5C5] text-[#261E47]"
+                      : "bg-white text-[#2B3278] ring-1 ring-[#928AC0]/30"
                   }`}
                 >
                   <Compass className="h-6 w-6" />
@@ -186,8 +182,8 @@ export default function AboutVisionMission() {
                 <span
                   className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
                     activeFocus === "vision"
-                      ? "bg-white/10 text-[#F59E0B]"
-                      : "bg-slate-100 text-slate-600"
+                      ? "bg-white/10 text-[#56C5C5]"
+                      : "bg-white/80 text-[#6A4C9C]"
                   }`}
                 >
                   {VISION_MISSION.vision.tagline}
@@ -199,7 +195,9 @@ export default function AboutVisionMission() {
               </h4>
               <p
                 className={`mt-3 text-base leading-relaxed ${
-                  activeFocus === "vision" ? "text-slate-200" : "text-slate-600"
+                  activeFocus === "vision"
+                    ? "text-[#ECE9F6]/90"
+                    : "text-[#261E47]/80"
                 }`}
               >
                 {VISION_MISSION.vision.statement}
@@ -209,13 +207,13 @@ export default function AboutVisionMission() {
                 {VISION_MISSION.vision.pillars.map((pillar) => (
                   <span
                     key={pillar}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold ${
                       activeFocus === "vision"
-                        ? "bg-white/10 text-amber-200"
-                        : "bg-slate-100 text-slate-700"
+                        ? "bg-white/10 text-[#ECE9F6]"
+                        : "bg-white/85 text-[#261E47]"
                     }`}
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#F59E0B]" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#56C5C5]" />
                     {pillar}
                   </span>
                 ))}
@@ -228,16 +226,16 @@ export default function AboutVisionMission() {
               onMouseEnter={() => setActiveFocus("mission")}
               className={`group cursor-pointer rounded-2xl p-7 sm:p-8 transition-all duration-300 ${
                 activeFocus === "mission"
-                  ? "bg-[#0F172A] text-white ring-2 ring-[#D97706] shadow-xl -translate-y-1"
-                  : "bg-white text-[#0F172A] border border-slate-200 shadow-xs hover:border-[#D97706]/50"
+                  ? "bg-twilight-network text-white ring-2 ring-[#56C5C5] shadow-xl -translate-y-1"
+                  : "bg-[#E5E2F3]/70 text-[#261E47] border border-[#928AC0]/35 hover:border-[#6A4C9C]/60"
               }`}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div
                   className={`flex h-12 w-12 items-center justify-center rounded-xl transition-colors ${
                     activeFocus === "mission"
-                      ? "bg-[#D97706] text-white"
-                      : "bg-amber-50 text-[#D97706] ring-1 ring-amber-200"
+                      ? "bg-[#56C5C5] text-[#261E47]"
+                      : "bg-white text-[#2B3278] ring-1 ring-[#928AC0]/30"
                   }`}
                 >
                   <Target className="h-6 w-6" />
@@ -245,8 +243,8 @@ export default function AboutVisionMission() {
                 <span
                   className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
                     activeFocus === "mission"
-                      ? "bg-white/10 text-[#F59E0B]"
-                      : "bg-slate-100 text-slate-600"
+                      ? "bg-white/10 text-[#56C5C5]"
+                      : "bg-white/80 text-[#6A4C9C]"
                   }`}
                 >
                   {VISION_MISSION.mission.tagline}
@@ -258,7 +256,9 @@ export default function AboutVisionMission() {
               </h4>
               <p
                 className={`mt-3 text-base leading-relaxed ${
-                  activeFocus === "mission" ? "text-slate-200" : "text-slate-600"
+                  activeFocus === "mission"
+                    ? "text-[#ECE9F6]/90"
+                    : "text-[#261E47]/80"
                 }`}
               >
                 {VISION_MISSION.mission.statement}
@@ -268,13 +268,13 @@ export default function AboutVisionMission() {
                 {VISION_MISSION.mission.pillars.map((pillar) => (
                   <span
                     key={pillar}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold ${
                       activeFocus === "mission"
-                        ? "bg-white/10 text-amber-200"
-                        : "bg-slate-100 text-slate-700"
+                        ? "bg-white/10 text-[#ECE9F6]"
+                        : "bg-white/85 text-[#261E47]"
                     }`}
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#F59E0B]" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#56C5C5]" />
                     {pillar}
                   </span>
                 ))}

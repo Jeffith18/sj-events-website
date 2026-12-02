@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "SJ Events | Premier Event Management & Manpower Solutions — Chennai",
   description:
-    "Established in 2017 in Chennai, SJ Events delivers end-to-end corporate event management, brand activations, weddings, and large-scale manpower solutions across Tamil Nadu, Kerala, and Karnataka.",
+    "Established in 2017 in Chennai, SJ Events delivers end-to-end event management and large-scale manpower solutions across Tamil Nadu, Kerala, and Karnataka.",
   keywords: [
     "SJ Events",
     "Event Management Chennai",
@@ -22,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth antialiased">
-      <body className="min-h-screen bg-[#F8FAFC] text-[#0F172A] selection:bg-[#D97706]/20 selection:text-[#0F172A]">
+      <body className="min-h-screen bg-[#F7F6FB] text-[#261E47] selection:bg-[#56C5C5]/25 selection:text-[#261E47]">
         {children}
       </body>
     </html>
