@@ -46,11 +46,11 @@ export default function ServicesGrid({
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#2B3278] shadow-2xs ring-1 ring-[#928AC0]/25">
               Our Services
             </span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#261E47] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-4xl">
               End-to-End Event &amp;{" "}
               <span className="text-brand-gradient">Manpower Pillars</span>
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#261E47]/75 sm:text-lg">
+            <p className="mt-3 text-base md:text-[17px] leading-relaxed font-normal text-[#332B52]">
               Six integrated capabilities built to deliver seamless execution
               from executive summits and retail activations to VIP hospitality
               and private celebrations.
@@ -88,7 +88,7 @@ export default function ServicesGrid({
                     >
                       <Icon className="h-6 w-6" />
                     </div>
-                    <span className="inline-flex h-8 min-w-[2.5rem] items-center justify-center rounded-full bg-brand-gradient px-3 font-mono text-xs font-extrabold tracking-wider text-white shadow-xs">
+                    <span className="inline-flex h-8 min-w-[2.5rem] items-center justify-center rounded-full bg-brand-gradient px-3 tabular-nums text-xs font-bold tracking-wider text-white shadow-xs">
                       {service.number}
                     </span>
                   </div>
@@ -97,7 +97,7 @@ export default function ServicesGrid({
                   <h3 className="mt-6 text-xl font-bold tracking-tight text-[#261E47]">
                     {service.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#261E47]/75">
+                  <p className="mt-2.5 text-sm md:text-[15px] leading-relaxed font-normal text-[#332B52]">
                     {service.description}
                   </p>
 

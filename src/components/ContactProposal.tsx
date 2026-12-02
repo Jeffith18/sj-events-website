@@ -113,11 +113,11 @@ export default function ContactProposal({
                 <Sparkles className="h-3.5 w-3.5 text-[#56C5C5]" />
                 Request a Free Quote
               </span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#261E47] sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-4xl">
                 Plan Your Next Event or{" "}
                 <span className="text-brand-gradient">Manpower Deployment</span>
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#261E47]/75">
+              <p className="mt-4 text-base md:text-[17px] leading-relaxed font-normal text-[#332B52]">
                 Share your scope and our Chennai coordination team will send a
                 tailored staffing blueprint, execution timeline, and transparent
                 proposal.
@@ -205,7 +205,7 @@ export default function ContactProposal({
                       <span className="text-xs font-semibold uppercase tracking-wider text-[#928AC0]">
                         Reference ID
                       </span>
-                      <span className="font-mono font-bold text-[#56C5C5]">
+                      <span className="tabular-nums font-bold text-[#2B3278]">
                         {submitted.referenceId}
                       </span>
                     </div>

@@ -28,7 +28,7 @@ export default function AboutVisionMission() {
               <Building className="h-3.5 w-3.5 text-[#6A4C9C]" />
               {ABOUT_COPY.eyebrow}
             </div>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#261E47] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-4xl">
               {ABOUT_COPY.headingPrefix}{" "}
               <span className="text-brand-gradient">
                 {ABOUT_COPY.headingHighlight}
@@ -38,8 +38,8 @@ export default function AboutVisionMission() {
               <p
                 key={index}
                 className={`${
-                  index === 0 ? "mt-5 text-base sm:text-lg" : "mt-4 text-base"
-                } leading-relaxed text-[#261E47]/80`}
+                  index === 0 ? "mt-5" : "mt-4"
+                } text-base md:text-[17px] leading-relaxed font-normal text-[#332B52]`}
               >
                 {paragraph}
               </p>
@@ -53,7 +53,7 @@ export default function AboutVisionMission() {
                 <span className="text-xs font-bold uppercase tracking-widest text-[#6A4C9C]">
                   Regional Footprint
                 </span>
-                <h3 className="mt-1 text-xl font-bold text-[#261E47]">
+                <h3 className="mt-1 text-xl font-bold tracking-tight text-[#261E47]">
                   Built in Chennai. Trusted Across South India.
                 </h3>
               </div>
@@ -64,10 +64,10 @@ export default function AboutVisionMission() {
                     <MapPin className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#261E47]">
+                    <h4 className="text-sm font-bold tracking-tight text-[#261E47]">
                       Headquarters — Chennai, Tamil Nadu
                     </h4>
-                    <p className="text-xs leading-relaxed text-[#261E47]/70 mt-0.5">
+                    <p className="mt-0.5 text-xs md:text-sm leading-relaxed font-normal text-[#332B52]">
                       Central hub for talent mobilization, supervisor briefing,
                       and rapid statewide deployment.
                     </p>
@@ -79,10 +79,10 @@ export default function AboutVisionMission() {
                     <Shield className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#261E47]">
+                    <h4 className="text-sm font-bold tracking-tight text-[#261E47]">
                       Tamil Nadu, Kerala &amp; Karnataka
                     </h4>
-                    <p className="text-xs leading-relaxed text-[#261E47]/70 mt-0.5">
+                    <p className="mt-0.5 text-xs md:text-sm leading-relaxed font-normal text-[#332B52]">
                       Consistent event production and manpower quality across
                       major South Indian cities.
                     </p>
@@ -94,10 +94,10 @@ export default function AboutVisionMission() {
                     <Handshake className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#261E47]">
+                    <h4 className="text-sm font-bold tracking-tight text-[#261E47]">
                       Corporate, Academic &amp; Govt Projects
                     </h4>
-                    <p className="text-xs leading-relaxed text-[#261E47]/70 mt-0.5">
+                    <p className="mt-0.5 text-xs md:text-sm leading-relaxed font-normal text-[#332B52]">
                       Proven across weddings, corporate conferences, national
                       exams, and State &amp; Central Government initiatives.
                     </p>
@@ -115,7 +115,7 @@ export default function AboutVisionMission() {
               <span className="text-xs font-bold uppercase tracking-widest text-[#6A4C9C]">
                 Purpose &amp; Direction
               </span>
-              <h3 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#261E47] sm:text-3xl">
+              <h3 className="mt-1.5 text-2xl font-bold tracking-tight text-[#261E47] sm:text-3xl">
                 Our Vision &amp;{" "}
                 <span className="text-brand-gradient">Mission</span>
               </h3>
@@ -190,14 +190,14 @@ export default function AboutVisionMission() {
                 </span>
               </div>
 
-              <h4 className="mt-6 text-2xl font-extrabold tracking-tight">
+              <h4 className="mt-6 text-2xl font-bold tracking-tight">
                 {VISION_MISSION.vision.title}
               </h4>
               <p
-                className={`mt-3 text-base leading-relaxed ${
+                className={`mt-3 text-base md:text-[17px] leading-relaxed font-normal ${
                   activeFocus === "vision"
-                    ? "text-[#ECE9F6]/90"
-                    : "text-[#261E47]/80"
+                    ? "text-white/85"
+                    : "text-[#332B52]"
                 }`}
               >
                 {VISION_MISSION.vision.statement}
@@ -251,14 +251,14 @@ export default function AboutVisionMission() {
                 </span>
               </div>
 
-              <h4 className="mt-6 text-2xl font-extrabold tracking-tight">
+              <h4 className="mt-6 text-2xl font-bold tracking-tight">
                 {VISION_MISSION.mission.title}
               </h4>
               <p
-                className={`mt-3 text-base leading-relaxed ${
+                className={`mt-3 text-base md:text-[17px] leading-relaxed font-normal ${
                   activeFocus === "mission"
-                    ? "text-[#ECE9F6]/90"
-                    : "text-[#261E47]/80"
+                    ? "text-white/85"
+                    : "text-[#332B52]"
                 }`}
               >
                 {VISION_MISSION.mission.statement}

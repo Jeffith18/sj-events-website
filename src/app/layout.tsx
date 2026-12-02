@@ -1,5 +1,20 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "SJ Events | Premier Event Management & Manpower Solutions — Chennai",
@@ -21,8 +36,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth antialiased">
-      <body className="min-h-screen bg-[#F7F6FB] text-[#261E47] selection:bg-[#56C5C5]/25 selection:text-[#261E47]">
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${inter.variable} scroll-smooth`}
+    >
+      <body className="min-h-screen bg-[#F7F6FB] font-sans text-[#261E47] antialiased selection:bg-[#56C5C5]/25 selection:text-[#261E47]">
         {children}
       </body>
     </html>

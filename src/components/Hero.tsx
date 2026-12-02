@@ -109,7 +109,7 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
           <div className="lg:col-span-7 animate-fade-in-up">
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
               Trusted{" "}
               <span className="text-[#56C5C5]">
                 Event Management &amp; Manpower
@@ -117,7 +117,7 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
               Partner in Chennai
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base md:text-[17px] leading-relaxed font-normal text-white/85">
               Established in 2017 in Chennai, delivering seamless corporate
               events, large-scale manpower deployment, and brand activations
               across Tamil Nadu, Kerala, and Karnataka.

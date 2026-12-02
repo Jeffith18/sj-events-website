@@ -37,13 +37,13 @@ export default function AchievementsShowcase() {
               <ShieldCheck className="h-3.5 w-3.5 text-[#56C5C5]" />
               Key Achievements
             </span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Proven Scale Across{" "}
               <span className="text-brand-gradient-light">
                 State &amp; National Operations
               </span>
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#ECE9F6]/80 sm:text-lg">
+            <p className="mt-3 text-base md:text-[17px] leading-relaxed font-normal text-white/85">
               Trusted for high-accountability public, academic, and sporting
               assignments requiring disciplined on-ground execution.
             </p>
@@ -51,10 +51,10 @@ export default function AchievementsShowcase() {
 
           <div className="inline-flex items-center gap-4 rounded-2xl border border-white/15 bg-[#3B3166]/80 px-5 py-3.5 backdrop-blur-xs self-start lg:self-auto">
             <div>
-              <div className="font-mono text-2xl font-extrabold text-[#56C5C5]">
+              <div className="tabular-nums text-2xl font-extrabold text-[#56C5C5]">
                 100% SLA
               </div>
-              <div className="text-xs font-medium text-[#ECE9F6]/80">
+              <div className="text-xs font-medium text-white/80">
                 Verified Field Coordination
               </div>
             </div>
@@ -83,18 +83,18 @@ export default function AchievementsShowcase() {
                   </div>
 
                   <div className="mt-6 flex items-baseline gap-2.5">
-                    <span className="font-mono text-3xl font-extrabold tracking-tight text-[#56C5C5] sm:text-4xl">
+                    <span className="tabular-nums text-3xl font-extrabold tracking-tight text-[#56C5C5] sm:text-4xl">
                       {item.metric}
                     </span>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#ECE9F6]/70">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-white/75">
                       {item.unit}
                     </span>
                   </div>
 
-                  <h3 className="mt-3 text-xl font-bold text-white">
+                  <h3 className="mt-3 text-xl font-bold tracking-tight text-white">
                     {item.entity}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#ECE9F6]/85">
+                  <p className="mt-2 text-sm md:text-[15px] leading-relaxed font-normal text-white/85">
                     {item.description}
                   </p>
                 </div>

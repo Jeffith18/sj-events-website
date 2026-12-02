@@ -11,7 +11,7 @@ export default function Footer() {
           {/* Logo-only Brand Summary */}
           <div className="lg:col-span-5">
             <BrandLogo variant="dark" />
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-[#ECE9F6]/75">
+            <p className="mt-5 max-w-md text-sm md:text-[15px] leading-relaxed font-normal text-white/85">
               Established in 2017 in Chennai, delivering full-service event
               management and large-scale manpower solutions across Tamil Nadu,
               Kerala, and Karnataka.
@@ -55,7 +55,7 @@ export default function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-widest text-white">
               Regional Coverage
             </h3>
-            <p className="mt-4 text-sm text-[#ECE9F6]/75">
+            <p className="mt-4 text-sm md:text-[15px] leading-relaxed font-normal text-white/85">
               End-to-end event coordination and vetted manpower deployment
               across major South Indian cities:
             </p>

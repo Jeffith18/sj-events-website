@@ -85,11 +85,11 @@ export default function ClientsShowcase() {
             <Building2 className="h-3.5 w-3.5 text-[#6A4C9C]" />
             Esteemed Clients
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#261E47] sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-4xl">
             Trusted by leading organizations{" "}
             <span className="text-brand-gradient">across industries</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#261E47]/70">
+          <p className="mt-3 text-base md:text-[17px] leading-relaxed font-normal text-[#332B52]">
             Delivering high-trust event management and large-scale manpower
             for premier brands, academic institutions, and government bodies.
           </p>
