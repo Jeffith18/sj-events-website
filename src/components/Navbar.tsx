@@ -96,7 +96,7 @@ export default function Navbar() {
 
         {/* Center: Uppercase Nav Links */}
         <nav
-          className="hidden lg:flex items-center gap-1.5"
+          className="hidden lg:flex items-center gap-1"
           aria-label="Main Navigation"
         >
           {NAV_LINKS.map((link) => {
@@ -105,7 +105,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className={`rounded-lg px-3 py-2 text-xs font-bold tracking-wider uppercase transition-colors duration-200 ${
+                className={`whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 text-xs font-bold tracking-wider uppercase transition-colors duration-200 ${
                   isActive
                     ? "text-[#56C5C5] bg-white/10"
                     : "text-white/90 hover:text-[#56C5C5] hover:bg-white/5"

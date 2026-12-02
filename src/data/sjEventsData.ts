@@ -57,6 +57,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "CLIENTS", href: "#clients" },
   { label: "ABOUT US", href: "#about" },
   { label: "VISION & MISSION", href: "#vision-mission" },
+  { label: "CONTACT", href: "#contact" },
 ];
 
 export const TRUST_METRICS: TrustMetric[] = [

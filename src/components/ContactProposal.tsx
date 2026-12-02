@@ -9,7 +9,6 @@ import {
   ExternalLink,
   CheckCircle2,
   RotateCcw,
-  ChevronRight,
   MessageCircle,
 } from "lucide-react";
 import { SERVICES } from "@/data/sjEventsData";
@@ -127,20 +126,8 @@ export default function ContactProposal({
       {/* 1. Dark Twilight-Purple Contact Hero Banner */}
       <div className="bg-gradient-to-br from-[#18132E] via-[#221A42] to-[#261E47] text-white pt-14 pb-20 sm:pt-20 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          {/* Breadcrumb */}
-          <nav
-            aria-label="Breadcrumb"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-white/70"
-          >
-            <a href="#top" className="hover:text-[#56C5C5] transition-colors">
-              Home
-            </a>
-            <ChevronRight className="h-3.5 w-3.5 text-white/40" />
-            <span className="text-[#56C5C5] font-semibold">Contact</span>
-          </nav>
-
           {/* Pill Badge */}
-          <div className="mt-4">
+          <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-[#56C5C5]/40 bg-white/[0.08] px-4 py-1 text-xs font-bold uppercase tracking-widest text-[#56C5C5]">
               GET IN TOUCH
             </span>
