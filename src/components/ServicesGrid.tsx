@@ -72,7 +72,7 @@ export default function ServicesGrid({
                 key={service.id}
                 className={`group relative flex flex-col justify-between rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${
                   isSelected
-                    ? "border-[#56C5C5] bg-white shadow-lg ring-2 ring-[#56C5C5]/60"
+                    ? "border-[#E86A58] bg-white shadow-lg ring-2 ring-[#E86A58]/60"
                     : "border-[#928AC0]/30 bg-[#F7F6FB] hover:border-[#6A4C9C]/50 hover:bg-white"
                 }`}
               >
@@ -108,7 +108,7 @@ export default function ServicesGrid({
                         key={highlight}
                         className="flex items-center gap-2 text-xs font-semibold text-[#261E47]/85"
                       >
-                        <Check className="h-3.5 w-3.5 shrink-0 text-[#4BB5C1]" />
+                        <Check className="h-3.5 w-3.5 shrink-0 text-[#E86A58]" />
                         {highlight}
                       </li>
                     ))}
@@ -125,7 +125,7 @@ export default function ServicesGrid({
                     onClick={() => onSelectServiceForQuote(service.title)}
                     className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-[#56C5C5] text-[#261E47]"
+                        ? "bg-[#E86A58] text-white"
                         : "bg-[#E5E2F3] text-[#2B3278] group-hover:bg-brand-gradient group-hover:text-white"
                     }`}
                   >

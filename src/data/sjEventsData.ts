@@ -51,11 +51,12 @@ export interface ClientItem {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "About", href: "#about" },
+  { label: "Home", href: "#top" },
+  { label: "About Us", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Achievements", href: "#achievements" },
   { label: "Clients", href: "#clients" },
-  { label: "Vision & Mission", href: "#vision-mission" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export const TRUST_METRICS: TrustMetric[] = [

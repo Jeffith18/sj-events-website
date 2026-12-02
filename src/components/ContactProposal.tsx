@@ -143,7 +143,7 @@ export default function ContactProposal({
                 </div>
 
                 <div className="flex items-start gap-4 rounded-2xl border border-[#928AC0]/30 bg-white/90 p-5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#56C5C5]/20 text-[#2B3278]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#E86A58]">
                     <Clock className="h-5 w-5" />
                   </div>
                   <div>
@@ -160,20 +160,20 @@ export default function ContactProposal({
             </div>
 
             <div className="mt-8 rounded-2xl bg-twilight-network p-6 text-white shadow-lg">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#56C5C5]">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#E86A58]">
                 Why Organizations Partner With Us
               </div>
               <ul className="mt-3 space-y-2.5 text-sm text-[#ECE9F6]/90">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#56C5C5]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E86A58]" />
                   Nearly 9 years of South India field experience since 2017
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#56C5C5]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E86A58]" />
                   Dedicated on-ground supervisors for every deployment
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#56C5C5]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E86A58]" />
                   Equal commitment from private functions to national exams
                 </li>
               </ul>
@@ -185,8 +185,8 @@ export default function ContactProposal({
             <div className="rounded-2xl border border-[#928AC0]/30 bg-[#F7F6FB] p-6 sm:p-9 shadow-sm">
               {submitted ? (
                 <div className="py-6 text-center sm:text-left">
-                  <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#56C5C5]/20 text-[#2B3278]">
-                    <CheckCircle2 className="h-8 w-8 text-[#4BB5C1]" />
+                  <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-[#E86A58]">
+                    <CheckCircle2 className="h-8 w-8 text-[#E86A58]" />
                   </div>
                   <h3 className="mt-5 text-2xl font-extrabold text-[#261E47]">
                     Proposal Request Received
@@ -289,7 +289,7 @@ export default function ContactProposal({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g., Arjun Ramanathan"
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#4BB5C1] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#E86A58] focus:outline-none focus:ring-2 focus:ring-[#E86A58]/25"
                       />
                     </div>
                     <div>
@@ -305,7 +305,7 @@ export default function ContactProposal({
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
                         placeholder="e.g., Capgemini / Aakash"
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#4BB5C1] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#E86A58] focus:outline-none focus:ring-2 focus:ring-[#E86A58]/25"
                       />
                     </div>
                   </div>
@@ -326,7 +326,7 @@ export default function ContactProposal({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@organization.com"
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#4BB5C1] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#E86A58] focus:outline-none focus:ring-2 focus:ring-[#E86A58]/25"
                       />
                     </div>
                     <div>
@@ -343,7 +343,7 @@ export default function ContactProposal({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98XXX XXXXX"
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#4BB5C1] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#E86A58] focus:outline-none focus:ring-2 focus:ring-[#E86A58]/25"
                       />
                     </div>
                   </div>
@@ -362,7 +362,7 @@ export default function ContactProposal({
                         id="proposal-service"
                         value={serviceType}
                         onChange={(e) => onServiceChange(e.target.value)}
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm font-semibold text-[#261E47] focus:border-[#4BB5C1] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm font-semibold text-[#261E47] focus:border-[#E86A58] focus:outline-none focus:ring-2 focus:ring-[#E86A58]/25"
                       >
                         {SERVICES.map((service) => (
                           <option key={service.id} value={service.title}>
@@ -384,7 +384,7 @@ export default function ContactProposal({
                         id="proposal-location"
                         value={location}
                         onChange={(e) => setLocation(e.target.value)}
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm font-semibold text-[#261E47] focus:border-[#4BB5C1] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm font-semibold text-[#261E47] focus:border-[#E86A58] focus:outline-none focus:ring-2 focus:ring-[#E86A58]/25"
                       >
                         {SERVICE_LOCATIONS.map((loc) => (
                           <option key={loc} value={loc}>
@@ -411,7 +411,7 @@ export default function ContactProposal({
                         value={headcount}
                         onChange={(e) => setHeadcount(e.target.value)}
                         placeholder="e.g., 150 staff or 500 guests"
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] focus:border-[#4BB5C1] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] focus:border-[#E86A58] focus:outline-none focus:ring-2 focus:ring-[#E86A58]/25"
                       />
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {HEADCOUNT_PRESETS.map((preset) => (
@@ -421,7 +421,7 @@ export default function ContactProposal({
                             onClick={() => setHeadcount(preset)}
                             className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
                               headcount === preset
-                                ? "bg-[#56C5C5] text-[#261E47]"
+                                ? "bg-[#E86A58] text-white"
                                 : "bg-white text-[#261E47]/75 border border-[#928AC0]/30 hover:border-[#6A4C9C]"
                             }`}
                           >
@@ -445,7 +445,7 @@ export default function ContactProposal({
                         required
                         value={eventDate}
                         onChange={(e) => setEventDate(e.target.value)}
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] focus:border-[#4BB5C1] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] focus:border-[#E86A58] focus:outline-none focus:ring-2 focus:ring-[#E86A58]/25"
                       />
                     </div>
                   </div>
@@ -464,7 +464,7 @@ export default function ContactProposal({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Share venue details, shift timings, or specific manpower roles required..."
-                      className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#4BB5C1] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                      className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#E86A58] focus:outline-none focus:ring-2 focus:ring-[#E86A58]/25"
                     />
                   </div>
 

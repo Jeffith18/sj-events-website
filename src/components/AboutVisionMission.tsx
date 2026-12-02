@@ -75,7 +75,7 @@ export default function AboutVisionMission() {
                 </div>
 
                 <div className="flex items-start gap-3.5 rounded-xl bg-white/80 p-3.5 border border-[#928AC0]/20">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#56C5C5]/20 text-[#2B3278]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#E86A58]">
                     <Shield className="h-4 w-4" />
                   </div>
                   <div>
@@ -134,7 +134,7 @@ export default function AboutVisionMission() {
                 onClick={() => setActiveFocus("vision")}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${
                   activeFocus === "vision"
-                    ? "bg-[#56C5C5] text-[#261E47] shadow-xs"
+                    ? "bg-[#E86A58] text-white shadow-xs"
                     : "text-[#261E47]/70 hover:text-[#261E47]"
                 }`}
               >
@@ -148,7 +148,7 @@ export default function AboutVisionMission() {
                 onClick={() => setActiveFocus("mission")}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${
                   activeFocus === "mission"
-                    ? "bg-[#56C5C5] text-[#261E47] shadow-xs"
+                    ? "bg-[#E86A58] text-white shadow-xs"
                     : "text-[#261E47]/70 hover:text-[#261E47]"
                 }`}
               >
@@ -165,7 +165,7 @@ export default function AboutVisionMission() {
               onMouseEnter={() => setActiveFocus("vision")}
               className={`group cursor-pointer rounded-2xl p-7 sm:p-8 transition-all duration-300 ${
                 activeFocus === "vision"
-                  ? "bg-twilight-network text-white ring-2 ring-[#56C5C5] shadow-xl -translate-y-1"
+                  ? "bg-twilight-network text-white ring-2 ring-[#E86A58] shadow-xl -translate-y-1"
                   : "bg-[#E5E2F3]/70 text-[#261E47] border border-[#928AC0]/35 hover:border-[#6A4C9C]/60"
               }`}
             >
@@ -173,7 +173,7 @@ export default function AboutVisionMission() {
                 <div
                   className={`flex h-12 w-12 items-center justify-center rounded-xl transition-colors ${
                     activeFocus === "vision"
-                      ? "bg-[#56C5C5] text-[#261E47]"
+                      ? "bg-[#E86A58] text-white"
                       : "bg-white text-[#2B3278] ring-1 ring-[#928AC0]/30"
                   }`}
                 >
@@ -182,7 +182,7 @@ export default function AboutVisionMission() {
                 <span
                   className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
                     activeFocus === "vision"
-                      ? "bg-white/10 text-[#56C5C5]"
+                      ? "bg-white/10 text-[#E86A58]"
                       : "bg-white/80 text-[#6A4C9C]"
                   }`}
                 >
@@ -213,7 +213,7 @@ export default function AboutVisionMission() {
                         : "bg-white/85 text-[#261E47]"
                     }`}
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#56C5C5]" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#E86A58]" />
                     {pillar}
                   </span>
                 ))}
@@ -226,7 +226,7 @@ export default function AboutVisionMission() {
               onMouseEnter={() => setActiveFocus("mission")}
               className={`group cursor-pointer rounded-2xl p-7 sm:p-8 transition-all duration-300 ${
                 activeFocus === "mission"
-                  ? "bg-twilight-network text-white ring-2 ring-[#56C5C5] shadow-xl -translate-y-1"
+                  ? "bg-twilight-network text-white ring-2 ring-[#E86A58] shadow-xl -translate-y-1"
                   : "bg-[#E5E2F3]/70 text-[#261E47] border border-[#928AC0]/35 hover:border-[#6A4C9C]/60"
               }`}
             >
@@ -234,7 +234,7 @@ export default function AboutVisionMission() {
                 <div
                   className={`flex h-12 w-12 items-center justify-center rounded-xl transition-colors ${
                     activeFocus === "mission"
-                      ? "bg-[#56C5C5] text-[#261E47]"
+                      ? "bg-[#E86A58] text-white"
                       : "bg-white text-[#2B3278] ring-1 ring-[#928AC0]/30"
                   }`}
                 >
@@ -243,7 +243,7 @@ export default function AboutVisionMission() {
                 <span
                   className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
                     activeFocus === "mission"
-                      ? "bg-white/10 text-[#56C5C5]"
+                      ? "bg-white/10 text-[#E86A58]"
                       : "bg-white/80 text-[#6A4C9C]"
                   }`}
                 >
@@ -274,7 +274,7 @@ export default function AboutVisionMission() {
                         : "bg-white/85 text-[#261E47]"
                     }`}
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#56C5C5]" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#E86A58]" />
                     {pillar}
                   </span>
                 ))}

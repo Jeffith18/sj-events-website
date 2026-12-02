@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { NAV_LINKS } from "@/data/sjEventsData";
 
 export function BrandLogo({ variant = "light" }: { variant?: "light" | "dark" }) {
@@ -18,7 +18,7 @@ export function BrandLogo({ variant = "light" }: { variant?: "light" | "dark" })
           className="pointer-events-none absolute -inset-4 rounded-full bg-[radial-gradient(circle,rgba(247,246,251,0.92)_0%,rgba(236,233,246,0.55)_45%,transparent_75%)] blur-xl"
         />
         <Image
-          src="/sj-logo-transparent.png"
+          src="/sj-logo.png"
           alt="SJ Events"
           width={120}
           height={123}
@@ -37,7 +37,7 @@ export function BrandLogo({ variant = "light" }: { variant?: "light" | "dark" })
       aria-label="SJ Events Home"
     >
       <Image
-        src="/sj-logo-transparent.png"
+        src="/sj-logo.png"
         alt="SJ Events"
         width={120}
         height={123}
@@ -52,21 +52,21 @@ export function BrandLogo({ variant = "light" }: { variant?: "light" | "dark" })
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("");
+  const [activeSection, setActiveSection] = useState<string>("#top");
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 24);
 
       const sectionIds = [
+        "top",
         "about",
-        "vision-mission",
         "services",
         "achievements",
         "clients",
         "contact",
       ];
-      let current = "";
+      let current = "#top";
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (el) {
@@ -89,8 +89,8 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         isScrolled
-          ? "bg-[#F7F6FB]/95 backdrop-blur-md border-b border-[#928AC0]/25 shadow-sm"
-          : "bg-[#F7F6FB]/90 backdrop-blur-md border-b border-[#928AC0]/20"
+          ? "bg-[#F7F6FB]/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm"
+          : "bg-[#F7F6FB]/90 backdrop-blur-md border-b border-slate-200/60"
       }`}
     >
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -109,8 +109,8 @@ export default function Navbar() {
                 href={link.href}
                 className={`relative rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                   isActive
-                    ? "bg-[#56C5C5]/20 text-[#2B3278]"
-                    : "text-[#261E47]/80 hover:bg-[#ECE9F6] hover:text-[#2B3278]"
+                    ? "bg-red-50 text-[#E86A58]"
+                    : "text-[#1E293B] hover:bg-slate-100 hover:text-[#0F172A]"
                 }`}
               >
                 {link.label}
@@ -119,14 +119,14 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Primary CTA */}
+        {/* Primary Reddish-Orange CTA */}
         <div className="hidden lg:flex items-center gap-3">
           <a
             href="#contact"
-            className="group inline-flex items-center gap-2 rounded-xl bg-brand-gradient bg-brand-gradient-hover px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#2B3278]/20 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+            className="group inline-flex items-center gap-2 rounded-xl bg-[#E86A58] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-red-500/20 transition-all duration-200 hover:bg-red-600 hover:-translate-y-0.5 active:translate-y-0"
           >
-            Request a Free Quote
-            <ArrowUpRight className="h-4 w-4 text-[#56C5C5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+            Get a Free Quote
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </a>
         </div>
 
@@ -134,7 +134,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex lg:hidden items-center justify-center rounded-xl border border-[#928AC0]/35 bg-white p-2.5 text-[#261E47] shadow-xs transition-colors hover:bg-[#ECE9F6]"
+          className="inline-flex lg:hidden items-center justify-center rounded-xl border border-slate-200 bg-white p-2.5 text-[#0F172A] shadow-xs transition-colors hover:bg-slate-100"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
         >
@@ -144,14 +144,14 @@ export default function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#928AC0]/25 bg-[#F7F6FB] px-4 pb-6 pt-3 shadow-lg">
+        <div className="lg:hidden border-t border-slate-200 bg-[#F7F6FB] px-4 pb-6 pt-3 shadow-lg">
           <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-semibold text-[#261E47] transition-colors hover:bg-[#ECE9F6] hover:text-[#6A4C9C]"
+                className="rounded-xl px-4 py-3 text-base font-semibold text-[#1E293B] transition-colors hover:bg-red-50 hover:text-[#E86A58]"
               >
                 {link.label}
               </a>
@@ -160,10 +160,10 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-gradient px-5 py-3 text-base font-bold text-white shadow-sm"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E86A58] px-5 py-3 text-base font-bold text-white shadow-sm hover:bg-red-600"
               >
-                Request a Free Quote
-                <ArrowUpRight className="h-4 w-4" />
+                Get a Free Quote
+                <ArrowRight className="h-4 w-4" />
               </a>
             </div>
           </nav>

@@ -14,7 +14,7 @@ function ClientLogoCard({ client }: { client: ClientItem }) {
   return (
     <div
       title={client.name}
-      className="bg-white rounded-xl border border-slate-100 shadow-sm px-6 py-4 flex items-center justify-center h-24 w-44 shrink-0 hover:shadow-md hover:border-[#56C5C5]/60 transition-all duration-200"
+      className="bg-white rounded-xl border border-slate-100 shadow-sm px-6 py-4 flex items-center justify-center h-24 w-44 shrink-0 hover:shadow-md hover:border-[#E86A58]/60 transition-all duration-200"
     >
       <Image
         src={client.logoSrc}
@@ -112,7 +112,7 @@ export default function ClientsShowcase() {
                 onClick={() => setActiveTab(tab)}
                 className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-[#56C5C5] text-[#261E47] shadow-xs ring-1 ring-[#4BB5C1]"
+                    ? "bg-[#E86A58] text-white shadow-xs ring-1 ring-red-600"
                     : "bg-white/80 text-[#261E47]/75 border border-[#928AC0]/25 hover:border-[#6A4C9C]/45 hover:bg-white"
                 }`}
               >
