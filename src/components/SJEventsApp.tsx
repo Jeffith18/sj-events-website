@@ -13,12 +13,9 @@ import ContactProposal, {
   type ProposalSubmission,
 } from "@/components/ContactProposal";
 import Footer from "@/components/Footer";
-import { SERVICES } from "@/data/sjEventsData";
 
 export default function SJEventsApp() {
-  const [selectedService, setSelectedService] = useState<string>(
-    SERVICES[0].title
-  );
+  const [selectedService, setSelectedService] = useState<string | null>(null);
   const [submittedProposal, setSubmittedProposal] =
     useState<ProposalSubmission | null>(null);
 
@@ -42,6 +39,7 @@ export default function SJEventsApp() {
         <AboutVisionMission />
         <ServicesGrid
           selectedService={selectedService}
+          onSelectService={setSelectedService}
           onSelectServiceForQuote={handleSelectServiceForQuote}
         />
         <AchievementsShowcase />

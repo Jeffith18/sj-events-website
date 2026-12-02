@@ -28,8 +28,8 @@ export interface ProposalSubmission {
 }
 
 interface ContactProposalProps {
-  selectedService: string;
-  onServiceChange: (service: string) => void;
+  selectedService: string | null;
+  onServiceChange: (service: string | null) => void;
   submitted: ProposalSubmission | null;
   onSubmittedChange: (submission: ProposalSubmission | null) => void;
 }
@@ -57,15 +57,21 @@ export default function ContactProposal({
   const [notes, setNotes] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
 
-  const serviceType = selectedService || SERVICES[0].title;
+  const serviceType = selectedService ?? "";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
 
-    if (!name.trim() || !email.trim() || !phone.trim() || !eventDate) {
+    if (
+      !name.trim() ||
+      !email.trim() ||
+      !phone.trim() ||
+      !serviceType ||
+      !eventDate
+    ) {
       setErrorMsg(
-        "Please complete your name, email, phone number, and target event date."
+        "Please complete your name, email, phone number, service type, and target event date."
       );
       return;
     }
@@ -360,10 +366,12 @@ export default function ContactProposal({
                       </label>
                       <select
                         id="proposal-service"
+                        required
                         value={serviceType}
-                        onChange={(e) => onServiceChange(e.target.value)}
+                        onChange={(e) => onServiceChange(e.target.value || null)}
                         className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm font-semibold text-[#261E47] focus:border-[#56C5C5] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
                       >
+                        <option value="">Select a service...</option>
                         {SERVICES.map((service) => (
                           <option key={service.id} value={service.title}>
                             {service.number} — {service.title}

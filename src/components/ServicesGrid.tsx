@@ -26,12 +26,14 @@ const ICON_MAP: Record<
 };
 
 interface ServicesGridProps {
-  selectedService: string;
+  selectedService: string | null;
+  onSelectService?: (serviceTitle: string) => void;
   onSelectServiceForQuote: (serviceTitle: string) => void;
 }
 
 export default function ServicesGrid({
   selectedService,
+  onSelectService,
   onSelectServiceForQuote,
 }: ServicesGridProps) {
   return (
@@ -70,7 +72,8 @@ export default function ServicesGrid({
             return (
               <div
                 key={service.id}
-                className={`group relative flex flex-col justify-between rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${
+                onClick={() => onSelectService?.(service.title)}
+                className={`group relative flex cursor-pointer flex-col justify-between rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${
                   isSelected
                     ? "border-[#56C5C5] bg-white shadow-lg ring-2 ring-[#56C5C5]/60"
                     : "border-[#928AC0]/30 bg-[#F7F6FB] hover:border-[#6A4C9C]/50 hover:bg-white"
@@ -122,7 +125,10 @@ export default function ServicesGrid({
                   </span>
                   <button
                     type="button"
-                    onClick={() => onSelectServiceForQuote(service.title)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectServiceForQuote(service.title);
+                    }}
                     className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
                       isSelected
                         ? "bg-[#56C5C5] text-[#261E47]"

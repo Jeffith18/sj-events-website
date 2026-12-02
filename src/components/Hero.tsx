@@ -39,8 +39,8 @@ const HERO_SLIDES = [
 ];
 
 interface HeroProps {
-  selectedService: string;
-  onServiceChange: (service: string) => void;
+  selectedService: string | null;
+  onServiceChange: (service: string | null) => void;
 }
 
 export default function Hero({ selectedService, onServiceChange }: HeroProps) {
@@ -170,7 +170,8 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
                     Thank you, <strong className="text-[#0F172A]">{name}</strong>.
                     Our Chennai team will reach out via{" "}
                     <strong className="text-[#2B3278]">{contactInfo}</strong>{" "}
-                    regarding <strong>{selectedService}</strong>.
+                    regarding{" "}
+                    <strong>{selectedService || "your upcoming event"}</strong>.
                   </p>
                   <button
                     type="button"
@@ -239,10 +240,11 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
                     </label>
                     <select
                       id="hero-service"
-                      value={selectedService}
-                      onChange={(e) => onServiceChange(e.target.value)}
+                      value={selectedService ?? ""}
+                      onChange={(e) => onServiceChange(e.target.value || null)}
                       className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-[#0F172A] focus:border-[#4BB5C1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
                     >
+                      <option value="">Select a service (optional)</option>
                       {SERVICES.map((service) => (
                         <option key={service.id} value={service.title}>
                           {service.number} — {service.title}
