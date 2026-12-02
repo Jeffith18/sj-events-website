@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import AboutVisionMission from "@/components/AboutVisionMission";
 import ServicesGrid from "@/components/ServicesGrid";
+import PortfolioShowcase from "@/components/PortfolioShowcase";
 import AchievementsShowcase from "@/components/AchievementsShowcase";
 import ClientsShowcase from "@/components/ClientsShowcase";
 import ContactProposal, {
@@ -41,6 +42,9 @@ export default function SJEventsApp() {
         <AboutVisionMission />
         <ServicesGrid
           selectedService={selectedService}
+          onSelectServiceForQuote={handleSelectServiceForQuote}
+        />
+        <PortfolioShowcase
           onSelectServiceForQuote={handleSelectServiceForQuote}
         />
         <AchievementsShowcase />
