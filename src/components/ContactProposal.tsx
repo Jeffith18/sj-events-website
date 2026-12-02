@@ -2,17 +2,17 @@
 
 import React, { useState } from "react";
 import {
-  Send,
   MapPin,
+  Phone,
+  Mail,
   Clock,
+  ExternalLink,
   CheckCircle2,
-  Users,
-  Calendar,
-  Briefcase,
-  Sparkles,
   RotateCcw,
+  ChevronRight,
+  MessageCircle,
 } from "lucide-react";
-import { SERVICES, SERVICE_LOCATIONS } from "@/data/sjEventsData";
+import { SERVICES } from "@/data/sjEventsData";
 
 export interface ProposalSubmission {
   name: string;
@@ -21,9 +21,10 @@ export interface ProposalSubmission {
   phone: string;
   serviceType: string;
   location: string;
-  headcount: string;
+  teamSize: string;
+  budget: string;
   eventDate: string;
-  notes: string;
+  referralSource: string;
   referenceId: string;
 }
 
@@ -34,11 +35,19 @@ interface ContactProposalProps {
   onSubmittedChange: (submission: ProposalSubmission | null) => void;
 }
 
-const HEADCOUNT_PRESETS = [
-  "10 – 50",
-  "50 – 150",
-  "150 – 300",
-  "300 – 1,000+",
+const MAP_SHARE_URL = "https://share.google/ZNSL7SCLgzFWLMe13";
+const CONTACT_PHONE_DISPLAY = "+91 72002 90682";
+const CONTACT_PHONE_TEL = "tel:+917200290682";
+const CONTACT_EMAIL = "Sjeventscrew@gmail.com";
+const WHATSAPP_URL =
+  "https://wa.me/917200290682?text=Hello%20SJ%20Events%2C%20I%20would%20like%20to%20book%20a%20free%20event%20consultation.";
+
+const HEAR_ABOUT_OPTIONS = [
+  "Google Search",
+  "Instagram / LinkedIn",
+  "Client Referral",
+  "Previous SJ Events Project",
+  "Direct Outreach / Other",
 ];
 
 export default function ContactProposal({
@@ -48,13 +57,14 @@ export default function ContactProposal({
   onSubmittedChange,
 }: ContactProposalProps) {
   const [name, setName] = useState("");
-  const [organization, setOrganization] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [location, setLocation] = useState<string>(SERVICE_LOCATIONS[0]);
-  const [headcount, setHeadcount] = useState("50 – 150");
+  const [company, setCompany] = useState("");
+  const [locationVenue, setLocationVenue] = useState("");
+  const [teamSize, setTeamSize] = useState("");
+  const [budget, setBudget] = useState("");
   const [eventDate, setEventDate] = useState("");
-  const [notes, setNotes] = useState("");
+  const [referralSource, setReferralSource] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
 
   const serviceType = selectedService ?? "";
@@ -67,11 +77,12 @@ export default function ContactProposal({
       !name.trim() ||
       !email.trim() ||
       !phone.trim() ||
-      !serviceType ||
-      !eventDate
+      !company.trim() ||
+      !locationVenue.trim() ||
+      !serviceType
     ) {
       setErrorMsg(
-        "Please complete your name, email, phone number, service type, and target event date."
+        "Please fill in all required fields marked with * (Name, Official Email, Phone Number, Company Name, Location / Venue, and Type of Event)."
       );
       return;
     }
@@ -82,14 +93,17 @@ export default function ContactProposal({
 
     onSubmittedChange({
       name: name.trim(),
-      organization: organization.trim() || "Individual / Corporate Inquiry",
+      organization: company.trim(),
       email: email.trim(),
-      phone: phone.trim(),
+      phone: phone.trim().startsWith("+91")
+        ? phone.trim()
+        : `+91 ${phone.trim()}`,
       serviceType,
-      location,
-      headcount: headcount.trim() || "To be discussed",
-      eventDate,
-      notes: notes.trim(),
+      location: locationVenue.trim(),
+      teamSize: teamSize.trim() || "To be discussed",
+      budget: budget.trim() || "To be discussed",
+      eventDate: eventDate || "Flexible / TBD",
+      referralSource: referralSource || "Not specified",
       referenceId: refId,
     });
   };
@@ -97,394 +111,558 @@ export default function ContactProposal({
   const handleReset = () => {
     onSubmittedChange(null);
     setName("");
-    setOrganization("");
     setEmail("");
     setPhone("");
+    setCompany("");
+    setLocationVenue("");
+    setTeamSize("");
+    setBudget("");
     setEventDate("");
-    setNotes("");
+    setReferralSource("");
     setErrorMsg("");
   };
 
   return (
-    <section
-      id="contact"
-      className="scroll-mt-20 bg-[#ECE9F6] py-16 sm:py-24"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column */}
-          <div className="lg:col-span-5 flex flex-col justify-between">
+    <section id="contact" className="scroll-mt-20 bg-[#ECE9F6]">
+      {/* 1. Dark Twilight-Purple Contact Hero Banner */}
+      <div className="bg-gradient-to-br from-[#18132E] via-[#221A42] to-[#261E47] text-white pt-14 pb-20 sm:pt-20 sm:pb-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+          {/* Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-white/70"
+          >
+            <a href="#top" className="hover:text-[#56C5C5] transition-colors">
+              Home
+            </a>
+            <ChevronRight className="h-3.5 w-3.5 text-white/40" />
+            <span className="text-[#56C5C5] font-semibold">Contact</span>
+          </nav>
+
+          {/* Pill Badge */}
+          <div className="mt-4">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#56C5C5]/40 bg-white/[0.08] px-4 py-1 text-xs font-bold uppercase tracking-widest text-[#56C5C5]">
+              GET IN TOUCH
+            </span>
+          </div>
+
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            Let&apos;s Create Something{" "}
+            <span className="text-[#56C5C5]">Extraordinary</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base md:text-[17px] leading-relaxed font-normal text-white/85">
+            Tell us about your event vision and we&apos;ll craft a tailored
+            proposal within 24 hours.
+          </p>
+        </div>
+      </div>
+
+      {/* 3 Info Cards overlapping banner transition */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-10 pb-16 sm:pb-24">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {/* Card 1: OFFICE ADDRESS */}
+          <div className="bg-white rounded-2xl shadow-sm p-6 border border-[#E5E2F3] flex flex-col justify-between transition-shadow hover:shadow-md">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#2B3278] shadow-2xs ring-1 ring-[#928AC0]/25">
-                <Sparkles className="h-3.5 w-3.5 text-[#56C5C5]" />
-                Request a Free Quote
-              </span>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-4xl">
-                Plan Your Next Event or{" "}
-                <span className="text-brand-gradient">Manpower Deployment</span>
-              </h2>
-              <p className="mt-4 text-base md:text-[17px] leading-relaxed font-normal text-[#332B52]">
-                Share your scope and our Chennai coordination team will send a
-                tailored staffing blueprint, execution timeline, and transparent
-                proposal.
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E5E2F3] text-[#2B3278]">
+                  <MapPin className="h-5 w-5" />
+                </div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#6A4C9C]">
+                  OFFICE ADDRESS
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-bold tracking-tight text-[#261E47]">
+                SJ Events — Chennai HQ
+              </h3>
+              <p className="mt-1.5 text-sm md:text-[15px] leading-relaxed font-normal text-[#332B52]">
+                Chennai, Tamil Nadu, India
+                <br />
+                Serving Tamil Nadu, Kerala &amp; Karnataka
               </p>
-
-              <div className="mt-8 space-y-4">
-                <div className="flex items-start gap-4 rounded-2xl border border-[#928AC0]/30 bg-white/90 p-5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white">
-                    <MapPin className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-[#261E47]">
-                      Headquarters &amp; Service Coverage
-                    </h3>
-                    <p className="mt-1 text-sm text-[#261E47]/80">
-                      <strong className="text-[#261E47]">HQ:</strong> Chennai,
-                      Tamil Nadu
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#6A4C9C] font-medium">
-                      Active operations across Tamil Nadu, Kerala, and Karnataka.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4 rounded-2xl border border-[#928AC0]/30 bg-white/90 p-5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#56C5C5]/20 text-[#2B3278]">
-                    <Clock className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-[#261E47]">
-                      Fast Proposal Turnaround
-                    </h3>
-                    <p className="mt-1 text-sm text-[#261E47]/75">
-                      Dedicated coordinator assigned within 24 hours for urgent
-                      manpower mobilization or turnkey events.
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
-
-            <div className="mt-8 rounded-2xl bg-twilight-network p-6 text-white shadow-lg">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#56C5C5]">
-                Why Organizations Partner With Us
-              </div>
-              <ul className="mt-3 space-y-2.5 text-sm text-[#ECE9F6]/90">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#56C5C5]" />
-                  Nearly 9 years of South India field experience since 2017
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#56C5C5]" />
-                  Dedicated on-ground supervisors for every deployment
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#56C5C5]" />
-                  Equal commitment from private functions to national exams
-                </li>
-              </ul>
+            <div className="mt-4 pt-3 border-t border-slate-100">
+              <a
+                href={MAP_SHARE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2B3278] hover:text-[#4BB5C1] transition-colors"
+              >
+                View Office Location
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Interactive Proposal Form */}
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#928AC0]/30 bg-[#F7F6FB] p-6 sm:p-9 shadow-sm">
-              {submitted ? (
-                <div className="py-6 text-center sm:text-left">
-                  <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#56C5C5]/20 text-[#2B3278]">
-                    <CheckCircle2 className="h-8 w-8 text-[#56C5C5]" />
-                  </div>
-                  <h3 className="mt-5 text-2xl font-extrabold text-[#261E47]">
-                    Proposal Request Received
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#261E47]/75">
-                    Thank you,{" "}
-                    <span className="font-bold text-[#261E47]">
-                      {submitted.name}
-                    </span>
-                    . Your inquiry has been logged for our Chennai operations
-                    team. Summary:
-                  </p>
-
-                  <div className="mt-6 rounded-2xl border border-[#928AC0]/30 bg-white p-5 text-left space-y-3 text-sm">
-                    <div className="flex items-center justify-between border-b border-[#928AC0]/20 pb-2.5">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#928AC0]">
-                        Reference ID
-                      </span>
-                      <span className="tabular-nums font-bold text-[#2B3278]">
-                        {submitted.referenceId}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div>
-                        <span className="text-xs text-[#928AC0]">
-                          Service Type
-                        </span>
-                        <p className="font-semibold text-[#261E47]">
-                          {submitted.serviceType}
-                        </p>
-                      </div>
-                      <div>
-                        <span className="text-xs text-[#928AC0]">Location</span>
-                        <p className="font-semibold text-[#261E47]">
-                          {submitted.location}
-                        </p>
-                      </div>
-                      <div>
-                        <span className="text-xs text-[#928AC0]">
-                          Estimated Count
-                        </span>
-                        <p className="font-semibold text-[#261E47]">
-                          {submitted.headcount}
-                        </p>
-                      </div>
-                      <div>
-                        <span className="text-xs text-[#928AC0]">
-                          Event Date
-                        </span>
-                        <p className="font-semibold text-[#261E47]">
-                          {submitted.eventDate}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-gradient px-5 py-3 text-sm font-bold text-white transition-opacity hover:opacity-95 cursor-pointer"
-                  >
-                    <RotateCcw className="h-4 w-4" />
-                    Submit Another Inquiry
-                  </button>
+          {/* Card 2: CALL & EMAIL */}
+          <div className="bg-white rounded-2xl shadow-sm p-6 border border-[#E5E2F3] flex flex-col justify-between transition-shadow hover:shadow-md">
+            <div>
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#56C5C5]/20 text-[#2B3278]">
+                  <Phone className="h-5 w-5" />
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                  <div className="border-b border-[#928AC0]/25 pb-4">
-                    <h3 className="text-xl font-bold text-[#261E47]">
-                      Proposal &amp; Callback Inquiry Form
+                <span className="text-xs font-bold uppercase tracking-widest text-[#6A4C9C]">
+                  CALL &amp; EMAIL
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-bold tracking-tight text-[#261E47]">
+                Direct Coordination Desk
+              </h3>
+              <div className="mt-2 space-y-2 text-sm md:text-[15px] font-normal text-[#332B52]">
+                <div>
+                  <a
+                    href={CONTACT_PHONE_TEL}
+                    className="inline-flex items-center gap-2 font-semibold text-[#261E47] hover:text-[#4BB5C1] transition-colors tabular-nums"
+                  >
+                    <Phone className="h-4 w-4 text-[#4BB5C1]" />
+                    {CONTACT_PHONE_DISPLAY}
+                  </a>
+                </div>
+                <div>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="inline-flex items-center gap-2 font-semibold text-[#261E47] hover:text-[#4BB5C1] transition-colors break-all"
+                  >
+                    <Mail className="h-4 w-4 shrink-0 text-[#4BB5C1]" />
+                    {CONTACT_EMAIL}
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div className="mt-4 pt-3 border-t border-slate-100 text-xs font-medium text-[#6A4C9C]">
+              Fast callback &amp; proposal support within 24 hours
+            </div>
+          </div>
+
+          {/* Card 3: WORKING HOURS */}
+          <div className="bg-white rounded-2xl shadow-sm p-6 border border-[#E5E2F3] flex flex-col justify-between transition-shadow hover:shadow-md">
+            <div>
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E5E2F3] text-[#2B3278]">
+                  <Clock className="h-5 w-5" />
+                </div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#6A4C9C]">
+                  WORKING HOURS
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-bold tracking-tight text-[#261E47]">
+                Consultation Availability
+              </h3>
+              <ul className="mt-2 space-y-1 text-sm md:text-[15px] leading-relaxed font-normal text-[#332B52]">
+                <li className="font-semibold text-[#261E47]">
+                  Monday – Saturday
+                </li>
+                <li className="tabular-nums">9:00 AM – 7:00 PM IST</li>
+                <li className="text-[#6A4C9C] font-medium">
+                  Sunday: By Appointment
+                </li>
+              </ul>
+            </div>
+            <div className="mt-4 pt-3 border-t border-slate-100 text-xs font-medium text-[#332B52]/80">
+              On-ground event teams operate 24/7 on event days
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Map Card + Free Event Budget Consultation Form */}
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Left Column: FIND US ON MAP + QUICK CONTACT */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            {/* Map Card */}
+            <div className="bg-white rounded-2xl shadow-sm border border-[#E5E2F3] overflow-hidden flex flex-col">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-[#4BB5C1]" />
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#261E47]">
+                    FIND US ON MAP
+                  </span>
+                </div>
+                <span className="rounded-full bg-[#56C5C5]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#2B3278]">
+                  Chennai, TN
+                </span>
+              </div>
+
+              <div className="relative h-64 w-full bg-[#E5E2F3]">
+                <iframe
+                  title="SJ Events Chennai Location Map"
+                  src="https://www.google.com/maps?q=Chennai,+Tamil+Nadu&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-full w-full border-0"
+                />
+              </div>
+
+              <div className="p-5 flex items-center justify-between gap-4 bg-white">
+                <p className="text-xs md:text-sm font-normal text-[#332B52]">
+                  Visit our Chennai office or view exact directions.
+                </p>
+                <a
+                  href={MAP_SHARE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:brightness-110 transition-all"
+                >
+                  Open in Maps
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Dark QUICK CONTACT Card */}
+            <div className="rounded-2xl bg-gradient-to-br from-[#18132E] via-[#221A42] to-[#261E47] p-6 sm:p-7 text-white shadow-lg">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#56C5C5]">
+                QUICK CONTACT
+              </span>
+              <h3 className="mt-2 text-xl font-bold tracking-tight text-white">
+                Need Urgent Event Staffing?
+              </h3>
+              <p className="mt-2 text-sm md:text-[15px] leading-relaxed font-normal text-white/85">
+                Reach our Chennai coordination desk directly by phone, email, or
+                WhatsApp for immediate deployment support.
+              </p>
+
+              <div className="mt-5 space-y-3">
+                <a
+                  href={CONTACT_PHONE_TEL}
+                  className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.07] px-4 py-3 text-sm font-semibold text-white hover:border-[#56C5C5]/60 hover:bg-white/[0.12] transition-all tabular-nums"
+                >
+                  <Phone className="h-4 w-4 text-[#56C5C5]" />
+                  {CONTACT_PHONE_DISPLAY}
+                </a>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.07] px-4 py-3 text-sm font-semibold text-white hover:border-[#56C5C5]/60 hover:bg-white/[0.12] transition-all break-all"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-[#56C5C5]" />
+                  {CONTACT_EMAIL}
+                </a>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-[#56C5C5] px-4 py-3 text-sm font-bold text-[#141026] hover:bg-[#4BB5C1] transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Chat on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Free Event Budget Consultation Form */}
+          <div className="lg:col-span-7">
+            <div className="bg-white rounded-2xl shadow-sm border border-[#E5E2F3] overflow-hidden">
+              {/* Top Brand-Gradient Accent Bar */}
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1]" />
+
+              <div className="p-6 sm:p-8">
+                {submitted ? (
+                  <div className="py-6 text-center sm:text-left">
+                    <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#56C5C5]/20 text-[#2B3278]">
+                      <CheckCircle2 className="h-8 w-8 text-[#4BB5C1]" />
+                    </div>
+                    <h3 className="mt-5 text-2xl font-bold tracking-tight text-[#261E47]">
+                      Consultation Request Confirmed
                     </h3>
-                    <p className="mt-1 text-xs text-[#6A4C9C]">
-                      Select your service, target city or state, and event
-                      schedule for a free quote.
+                    <p className="mt-2 text-base leading-relaxed font-normal text-[#332B52]">
+                      Thank you,{" "}
+                      <span className="font-bold text-[#261E47]">
+                        {submitted.name}
+                      </span>
+                      . Our team has received your consultation inquiry and will
+                      reach out within 24 hours.
                     </p>
-                  </div>
 
-                  {errorMsg && (
-                    <div
-                      role="alert"
-                      className="rounded-xl border border-[#56C5C5]/40 bg-[#56C5C5]/15 px-4 py-3 text-xs font-semibold text-[#2B3278]"
-                    >
-                      {errorMsg}
-                    </div>
-                  )}
-
-                  {/* Name & Organization */}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="proposal-name"
-                        className="block text-xs font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
-                      >
-                        Full Name *
-                      </label>
-                      <input
-                        id="proposal-name"
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g., Arjun Ramanathan"
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#56C5C5] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="proposal-org"
-                        className="block text-xs font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
-                      >
-                        Company / Institution
-                      </label>
-                      <input
-                        id="proposal-org"
-                        type="text"
-                        value={organization}
-                        onChange={(e) => setOrganization(e.target.value)}
-                        placeholder="e.g., Capgemini / Aakash"
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#56C5C5] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Email & Phone */}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="proposal-email"
-                        className="block text-xs font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
-                      >
-                        Work Email *
-                      </label>
-                      <input
-                        id="proposal-email"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="name@organization.com"
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#56C5C5] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="proposal-phone"
-                        className="block text-xs font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
-                      >
-                        Phone / WhatsApp *
-                      </label>
-                      <input
-                        id="proposal-phone"
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98XXX XXXXX"
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#56C5C5] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Service Type & Location */}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="proposal-service"
-                        className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
-                      >
-                        <Briefcase className="h-3.5 w-3.5 text-[#6A4C9C]" />
-                        Service Type *
-                      </label>
-                      <select
-                        id="proposal-service"
-                        required
-                        value={serviceType}
-                        onChange={(e) => onServiceChange(e.target.value || null)}
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm font-semibold text-[#261E47] focus:border-[#56C5C5] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
-                      >
-                        <option value="">Select a service...</option>
-                        {SERVICES.map((service) => (
-                          <option key={service.id} value={service.title}>
-                            {service.number} — {service.title}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="proposal-location"
-                        className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
-                      >
-                        <MapPin className="h-3.5 w-3.5 text-[#6A4C9C]" />
-                        Location *
-                      </label>
-                      <select
-                        id="proposal-location"
-                        value={location}
-                        onChange={(e) => setLocation(e.target.value)}
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm font-semibold text-[#261E47] focus:border-[#56C5C5] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
-                      >
-                        {SERVICE_LOCATIONS.map((loc) => (
-                          <option key={loc} value={loc}>
-                            {loc}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Estimated Manpower/Guest Count & Event Date */}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="proposal-headcount"
-                        className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
-                      >
-                        <Users className="h-3.5 w-3.5 text-[#6A4C9C]" />
-                        Estimated Manpower / Guest Count *
-                      </label>
-                      <input
-                        id="proposal-headcount"
-                        type="text"
-                        value={headcount}
-                        onChange={(e) => setHeadcount(e.target.value)}
-                        placeholder="e.g., 150 staff or 500 guests"
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] focus:border-[#56C5C5] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
-                      />
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {HEADCOUNT_PRESETS.map((preset) => (
-                          <button
-                            key={preset}
-                            type="button"
-                            onClick={() => setHeadcount(preset)}
-                            className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
-                              headcount === preset
-                                ? "bg-[#56C5C5] text-[#261E47]"
-                                : "bg-white text-[#261E47]/75 border border-[#928AC0]/30 hover:border-[#6A4C9C]"
-                            }`}
-                          >
-                            {preset}
-                          </button>
-                        ))}
+                    <div className="mt-6 rounded-2xl border border-[#E5E2F3] bg-[#F7F6FB] p-5 text-left space-y-3 text-sm">
+                      <div className="flex items-center justify-between border-b border-[#E5E2F3] pb-2.5">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#6A4C9C]">
+                          Reference ID
+                        </span>
+                        <span className="tabular-nums font-bold text-[#2B3278]">
+                          {submitted.referenceId}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div>
+                          <span className="text-xs text-[#6A4C9C]">
+                            Type of Event
+                          </span>
+                          <p className="font-semibold text-[#261E47]">
+                            {submitted.serviceType}
+                          </p>
+                        </div>
+                        <div>
+                          <span className="text-xs text-[#6A4C9C]">
+                            Company / Venue
+                          </span>
+                          <p className="font-semibold text-[#261E47]">
+                            {submitted.organization} • {submitted.location}
+                          </p>
+                        </div>
+                        <div>
+                          <span className="text-xs text-[#6A4C9C]">
+                            Team Size / Budget
+                          </span>
+                          <p className="font-semibold text-[#261E47]">
+                            {submitted.teamSize} • {submitted.budget}
+                          </p>
+                        </div>
+                        <div>
+                          <span className="text-xs text-[#6A4C9C]">
+                            Preferred Date
+                          </span>
+                          <p className="font-semibold text-[#261E47]">
+                            {submitted.eventDate}
+                          </p>
+                        </div>
                       </div>
                     </div>
 
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-5 py-3 text-sm font-semibold text-white transition-all hover:brightness-110 cursor-pointer"
+                    >
+                      <RotateCcw className="h-4 w-4" />
+                      Submit Another Inquiry
+                    </button>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={handleSubmit}
+                    className="space-y-5"
+                    noValidate
+                  >
+                    <div className="border-b border-slate-100 pb-4">
+                      <h3 className="text-2xl font-bold tracking-tight text-[#261E47]">
+                        Free Event Budget Consultation
+                      </h3>
+                      <p className="mt-1 text-sm font-normal text-[#332B52]">
+                        Share your requirements below to receive a customized
+                        manpower &amp; production estimate.
+                      </p>
+                    </div>
+
+                    {errorMsg && (
+                      <div
+                        role="alert"
+                        className="rounded-xl border border-[#56C5C5]/50 bg-[#56C5C5]/15 px-4 py-3 text-xs font-semibold text-[#2B3278]"
+                      >
+                        {errorMsg}
+                      </div>
+                    )}
+
+                    {/* Row 1: YOUR NAME *, OFFICIAL EMAIL *, PHONE NUMBER * */}
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                      <div>
+                        <label
+                          htmlFor="consult-name"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
+                        >
+                          YOUR NAME *
+                        </label>
+                        <input
+                          id="consult-name"
+                          type="text"
+                          required
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Full name"
+                          className="w-full rounded-xl border border-[#E5E2F3] bg-[#F7F6FB] px-3.5 py-2.5 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#4BB5C1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="consult-email"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
+                        >
+                          OFFICIAL EMAIL *
+                        </label>
+                        <input
+                          id="consult-email"
+                          type="email"
+                          required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="name@company.com"
+                          className="w-full rounded-xl border border-[#E5E2F3] bg-[#F7F6FB] px-3.5 py-2.5 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#4BB5C1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="consult-phone"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
+                        >
+                          PHONE NUMBER *
+                        </label>
+                        <div className="flex rounded-xl border border-[#E5E2F3] bg-[#F7F6FB] focus-within:border-[#4BB5C1] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#56C5C5]/25 overflow-hidden">
+                          <span className="inline-flex items-center px-3 text-xs font-bold text-[#2B3278] bg-[#E5E2F3]/70 border-r border-[#E5E2F3] select-none tabular-nums">
+                            +91
+                          </span>
+                          <input
+                            id="consult-phone"
+                            type="tel"
+                            required
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="72002 90682"
+                            className="w-full bg-transparent px-3 py-2.5 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:outline-none tabular-nums"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Row 2: COMPANY NAME *, LOCATION / VENUE *, TYPE OF EVENT * */}
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                      <div>
+                        <label
+                          htmlFor="consult-company"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
+                        >
+                          COMPANY NAME *
+                        </label>
+                        <input
+                          id="consult-company"
+                          type="text"
+                          required
+                          value={company}
+                          onChange={(e) => setCompany(e.target.value)}
+                          placeholder="Organization / Brand"
+                          className="w-full rounded-xl border border-[#E5E2F3] bg-[#F7F6FB] px-3.5 py-2.5 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#4BB5C1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="consult-location"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
+                        >
+                          LOCATION / VENUE *
+                        </label>
+                        <input
+                          id="consult-location"
+                          type="text"
+                          required
+                          value={locationVenue}
+                          onChange={(e) => setLocationVenue(e.target.value)}
+                          placeholder="Chennai / TN / KL / KA"
+                          className="w-full rounded-xl border border-[#E5E2F3] bg-[#F7F6FB] px-3.5 py-2.5 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#4BB5C1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="consult-service"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
+                        >
+                          TYPE OF EVENT *
+                        </label>
+                        <select
+                          id="consult-service"
+                          required
+                          value={serviceType}
+                          onChange={(e) =>
+                            onServiceChange(e.target.value || null)
+                          }
+                          className="w-full rounded-xl border border-[#E5E2F3] bg-[#F7F6FB] px-3 py-2.5 text-sm font-semibold text-[#261E47] focus:border-[#4BB5C1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        >
+                          <option value="">Select event type...</option>
+                          {SERVICES.map((service) => (
+                            <option key={service.id} value={service.title}>
+                              {service.number} — {service.title}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    {/* Row 3: Optional details (TEAM SIZE, BUDGET, PREFERRED DATE) */}
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                      <div>
+                        <label
+                          htmlFor="consult-teamsize"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
+                        >
+                          TEAM SIZE
+                        </label>
+                        <input
+                          id="consult-teamsize"
+                          type="text"
+                          value={teamSize}
+                          onChange={(e) => setTeamSize(e.target.value)}
+                          placeholder="e.g., 50 staff / 300 guests"
+                          className="w-full rounded-xl border border-[#E5E2F3] bg-[#F7F6FB] px-3.5 py-2.5 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#4BB5C1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="consult-budget"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
+                        >
+                          BUDGET
+                        </label>
+                        <input
+                          id="consult-budget"
+                          type="text"
+                          value={budget}
+                          onChange={(e) => setBudget(e.target.value)}
+                          placeholder="e.g., ₹2L – ₹10L"
+                          className="w-full rounded-xl border border-[#E5E2F3] bg-[#F7F6FB] px-3.5 py-2.5 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#4BB5C1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="consult-date"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
+                        >
+                          PREFERRED DATE
+                        </label>
+                        <input
+                          id="consult-date"
+                          type="date"
+                          value={eventDate}
+                          onChange={(e) => setEventDate(e.target.value)}
+                          className="w-full rounded-xl border border-[#E5E2F3] bg-[#F7F6FB] px-3.5 py-2.5 text-sm text-[#261E47] focus:border-[#4BB5C1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Row 4: HOW DID YOU HEAR ABOUT US? */}
                     <div>
                       <label
-                        htmlFor="proposal-date"
-                        className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
+                        htmlFor="consult-referral"
+                        className="block text-[11px] font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
                       >
-                        <Calendar className="h-3.5 w-3.5 text-[#6A4C9C]" />
-                        Event Date *
+                        HOW DID YOU HEAR ABOUT US?
                       </label>
-                      <input
-                        id="proposal-date"
-                        type="date"
-                        required
-                        value={eventDate}
-                        onChange={(e) => setEventDate(e.target.value)}
-                        className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] focus:border-[#56C5C5] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
-                      />
+                      <select
+                        id="consult-referral"
+                        value={referralSource}
+                        onChange={(e) => setReferralSource(e.target.value)}
+                        className="w-full rounded-xl border border-[#E5E2F3] bg-[#F7F6FB] px-3.5 py-2.5 text-sm text-[#261E47] focus:border-[#4BB5C1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
+                      >
+                        <option value="">Select an option (optional)</option>
+                        {HEAR_ABOUT_OPTIONS.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
                     </div>
-                  </div>
 
-                  {/* Additional Notes */}
-                  <div>
-                    <label
-                      htmlFor="proposal-notes"
-                      className="block text-xs font-bold uppercase tracking-wider text-[#261E47] mb-1.5"
+                    {/* Submit CTA */}
+                    <button
+                      type="submit"
+                      className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1] px-6 py-4 text-base font-semibold text-white shadow-md shadow-[#2B3278]/20 transition-all duration-200 hover:brightness-110 active:scale-[0.99] cursor-pointer"
                     >
-                      Project Scope / Brief (Optional)
-                    </label>
-                    <textarea
-                      id="proposal-notes"
-                      rows={3}
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      placeholder="Share venue details, shift timings, or specific manpower roles required..."
-                      className="w-full rounded-xl border border-[#928AC0]/35 bg-white px-4 py-3 text-sm text-[#261E47] placeholder:text-[#928AC0] focus:border-[#56C5C5] focus:outline-none focus:ring-2 focus:ring-[#56C5C5]/25"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-brand-gradient bg-brand-gradient-hover px-6 py-4 text-base font-bold text-white shadow-md shadow-[#2B3278]/20 transition-all duration-200 active:scale-[0.99] cursor-pointer"
-                  >
-                    Request a Free Quote
-                    <Send className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </button>
-                </form>
-              )}
+                      Get Free Consultation →
+                    </button>
+                  </form>
+                )}
+              </div>
             </div>
           </div>
         </div>
