@@ -143,9 +143,9 @@ export default function ContactProposal({
   };
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-[#ECE9F6]">
+    <section id="contact" className="scroll-mt-20 bg-newsprint-crinkle">
       {/* 1. Dark Twilight-Purple Contact Hero Banner */}
-      <div className="bg-gradient-to-br from-[#18132E] via-[#221A42] to-[#261E47] text-white pt-14 pb-20 sm:pt-20 sm:pb-24">
+      <div className="relative z-10 bg-gradient-to-br from-[#18132E] via-[#221A42] to-[#261E47] text-white pt-14 pb-20 sm:pt-20 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           {/* Pill Badge */}
           <div>
@@ -168,10 +168,10 @@ export default function ContactProposal({
       </div>
 
       {/* 2 Info Cards overlapping banner transition */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-10 pb-16 sm:pb-24">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-10 pb-16 sm:pb-24">
         <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6">
           {/* Card 1: OFFICE ADDRESS */}
-          <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-sm p-6 sm:p-7 border border-[#E5E2F3] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+          <div className="bg-[#F7F7F9]/95 backdrop-blur-md rounded-2xl shadow-md p-6 sm:p-7 border border-[#B8B9C0]/60 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
             <div>
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E5E2F3] text-[#2B3278]">
@@ -181,21 +181,21 @@ export default function ContactProposal({
                   OFFICE ADDRESS
                 </span>
               </div>
-              <h3 className="font-display mt-4 text-2xl font-bold tracking-tight text-[#261E47]">
+              <h3 className="font-display mt-4 text-2xl font-bold tracking-tight text-[#1A1533]">
                 SJ Events — Chennai HQ
               </h3>
-              <p className="mt-1.5 text-sm md:text-[15px] leading-relaxed font-normal text-[#332B52]">
+              <p className="mt-1.5 text-sm md:text-[15px] leading-relaxed font-normal text-[#1A1533]/85">
                 Chennai, Tamil Nadu, India
                 <br />
                 Serving Tamil Nadu, Kerala &amp; Karnataka
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-100">
+            <div className="mt-4 pt-3 border-t border-[#B8B9C0]/45">
               <a
                 href={MAP_SHARE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2B3278] hover:text-[#4BB5C1] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2B3278] hover:text-[#1F7F8B] transition-colors"
               >
                 View Office Location
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -204,7 +204,7 @@ export default function ContactProposal({
           </div>
 
           {/* Card 2: CALL & EMAIL */}
-          <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-sm p-6 sm:p-7 border border-[#E5E2F3] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+          <div className="bg-[#F7F7F9]/95 backdrop-blur-md rounded-2xl shadow-md p-6 sm:p-7 border border-[#B8B9C0]/60 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
             <div>
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#56C5C5]/20 text-[#2B3278]">
@@ -214,14 +214,14 @@ export default function ContactProposal({
                   CALL &amp; EMAIL
                 </span>
               </div>
-              <h3 className="font-display mt-4 text-2xl font-bold tracking-tight text-[#261E47]">
+              <h3 className="font-display mt-4 text-2xl font-bold tracking-tight text-[#1A1533]">
                 Direct Coordination Desk
               </h3>
-              <div className="mt-2 space-y-2 text-sm md:text-[15px] font-normal text-[#332B52]">
+              <div className="mt-2 space-y-2 text-sm md:text-[15px] font-normal text-[#1A1533]/85">
                 <div>
                   <a
                     href={CONTACT_PHONE_TEL}
-                    className="inline-flex items-center gap-2 font-semibold text-[#261E47] hover:text-[#4BB5C1] transition-colors tabular-nums"
+                    className="inline-flex items-center gap-2 font-semibold text-[#1A1533] hover:text-[#1F7F8B] transition-colors tabular-nums"
                   >
                     <Phone className="h-4 w-4 text-[#4BB5C1]" />
                     {CONTACT_PHONE_DISPLAY}
@@ -230,7 +230,7 @@ export default function ContactProposal({
                 <div>
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="inline-flex items-center gap-2 font-semibold text-[#261E47] hover:text-[#4BB5C1] transition-colors break-all"
+                    className="inline-flex items-center gap-2 font-semibold text-[#1A1533] hover:text-[#1F7F8B] transition-colors break-all"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-[#4BB5C1]" />
                     {CONTACT_EMAIL}
@@ -238,7 +238,7 @@ export default function ContactProposal({
                 </div>
               </div>
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-100 text-xs font-medium text-[#6A4C9C]">
+            <div className="mt-4 pt-3 border-t border-[#B8B9C0]/45 text-xs font-medium text-[#6A4C9C]">
               Fast callback &amp; proposal support within 24 hours
             </div>
           </div>
@@ -249,11 +249,11 @@ export default function ContactProposal({
           {/* Left Column: FIND US ON MAP + QUICK CONTACT */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             {/* Map Card */}
-            <div className="bg-white rounded-2xl shadow-sm border border-[#E5E2F3] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
-              <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+            <div className="bg-[#F7F7F9]/95 backdrop-blur-md rounded-2xl shadow-md border border-[#B8B9C0]/60 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-[#B8B9C0]/45">
                 <div className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-[#4BB5C1]" />
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#261E47]">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#1A1533]">
                     FIND US ON MAP
                   </span>
                 </div>
@@ -272,8 +272,8 @@ export default function ContactProposal({
                 />
               </div>
 
-              <div className="p-5 flex items-center justify-between gap-4 bg-white">
-                <p className="text-xs md:text-sm font-normal text-[#332B52]">
+              <div className="p-5 flex items-center justify-between gap-4 bg-[#F7F7F9]">
+                <p className="text-xs md:text-sm font-normal text-[#1A1533]/85">
                   Visit our Chennai office or view exact directions.
                 </p>
                 <a
@@ -332,7 +332,7 @@ export default function ContactProposal({
 
           {/* Right Column: Free Event Budget Consultation Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-2xl shadow-sm border border-[#E5E2F3] overflow-hidden transition-all duration-300 hover:shadow-xl">
+            <div className="bg-[#F7F7F9]/95 backdrop-blur-md rounded-2xl shadow-md border border-[#B8B9C0]/60 overflow-hidden transition-all duration-300 hover:shadow-xl">
               {/* Top Brand-Gradient Accent Bar */}
               <div className="h-1.5 w-full bg-gradient-to-r from-[#2B3278] via-[#6A4C9C] to-[#4BB5C1]" />
 
@@ -352,7 +352,7 @@ export default function ContactProposal({
                         <AlertCircle className="h-8 w-8 text-amber-600" />
                       )}
                     </div>
-                    <h3 className="font-display mt-5 text-3xl font-bold tracking-tight text-[#261E47]">
+                    <h3 className="font-display mt-5 text-3xl font-bold tracking-tight text-[#1A1533]">
                       {submitted.delivered
                         ? "Callback Request Sent!"
                         : "Direct Email Delivery Needs Action"}
@@ -458,14 +458,14 @@ export default function ContactProposal({
                     className="space-y-5"
                     noValidate
                   >
-                    <div className="border-b border-slate-100 pb-4">
-                      <h3 className="font-display text-3xl font-bold tracking-tight text-[#261E47]">
+                    <div className="border-b border-[#B8B9C0]/45 pb-4">
+                      <h3 className="font-display text-3xl font-bold tracking-tight text-[#1A1533]">
                         Free Event Budget{" "}
-                        <span className="italic text-[#56C5C5]">
+                        <span className="italic text-[#1F7F8B]">
                           Consultation
                         </span>
                       </h3>
-                      <p className="mt-1 text-sm font-normal text-[#332B52]">
+                      <p className="mt-1 text-sm font-normal text-[#1A1533]/85">
                         Share your requirements below to receive a customized
                         manpower &amp; production estimate.
                       </p>

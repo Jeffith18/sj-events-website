@@ -30,7 +30,7 @@ export default function SJEventsApp() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F6FB] text-[#261E47]">
+    <div className="min-h-screen flex flex-col bg-[#CFD0D4] text-[#1A1533]">
       <Navbar />
       <main className="flex-1">
         <Hero
