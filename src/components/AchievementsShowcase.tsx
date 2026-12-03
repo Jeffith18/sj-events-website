@@ -33,13 +33,13 @@ export default function AchievementsShowcase() {
         {/* Highlight Banner Header */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#56C5C5]/40 bg-white/[0.08] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#56C5C5]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] backdrop-blur-md px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#56C5C5]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#56C5C5]" />
               Key Achievements
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl leading-[1.08]">
               Proven Scale Across{" "}
-              <span className="text-brand-gradient-light">
+              <span className="italic text-[#56C5C5] font-semibold">
                 State &amp; National Operations
               </span>
             </h2>
@@ -49,7 +49,7 @@ export default function AchievementsShowcase() {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-4 rounded-2xl border border-white/15 bg-[#3B3166]/80 px-5 py-3.5 backdrop-blur-xs self-start lg:self-auto">
+          <div className="inline-flex items-center gap-4 rounded-2xl border border-white/15 bg-[#3B3166]/70 px-5 py-3.5 backdrop-blur-md shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl self-start lg:self-auto">
             <div>
               <div className="tabular-nums text-2xl font-extrabold text-[#56C5C5]">
                 100% SLA
@@ -70,7 +70,7 @@ export default function AchievementsShowcase() {
             return (
               <div
                 key={item.id}
-                className={`group relative flex flex-col justify-between rounded-2xl border border-white/15 bg-[#3B3166]/75 p-6 sm:p-7 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#56C5C5]/60 hover:bg-[#3B3166] ${colSpanClass}`}
+                className={`group relative flex flex-col justify-between rounded-2xl border border-white/15 bg-[#3B3166]/70 p-6 sm:p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#56C5C5]/60 hover:bg-[#3B3166]/95 ${colSpanClass}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
@@ -91,7 +91,7 @@ export default function AchievementsShowcase() {
                     </span>
                   </div>
 
-                  <h3 className="mt-3 text-xl font-bold tracking-tight text-white">
+                  <h3 className="font-display mt-3 text-2xl font-bold tracking-tight text-white">
                     {item.entity}
                   </h3>
                   <p className="mt-2 text-sm md:text-[15px] leading-relaxed font-normal text-white/85">

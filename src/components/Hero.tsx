@@ -159,9 +159,9 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
           <div className="lg:col-span-7 animate-fade-in-up">
-            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+            <h1 className="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[4rem] lg:leading-[1.06]">
               Trusted{" "}
-              <span className="text-[#56C5C5]">
+              <span className="italic font-semibold text-[#56C5C5]">
                 Event Management &amp; Manpower
               </span>{" "}
               Partner in Chennai
@@ -177,13 +177,13 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center rounded-xl bg-[#56C5C5] px-7 py-3.5 text-base font-bold text-[#121024] shadow-lg shadow-[#56C5C5]/25 transition-all duration-200 hover:bg-[#45b3b3] hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex items-center justify-center rounded-xl bg-[#56C5C5] px-7 py-3.5 text-base font-bold text-[#121024] shadow-lg shadow-[#56C5C5]/25 transition-all duration-300 hover:bg-[#45b3b3] hover:-translate-y-1 hover:shadow-xl active:translate-y-0"
               >
                 Plan Your Event →
               </a>
               <a
                 href="#services"
-                className="inline-flex items-center justify-center rounded-xl border border-white/40 bg-white/5 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:border-white/60"
+                className="inline-flex items-center justify-center rounded-xl border border-white/25 bg-white/10 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/15 hover:border-white/50 hover:shadow-xl"
               >
                 Explore Services
               </a>
@@ -192,17 +192,18 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
 
           {/* Right Column: Floating White Rounded Quote Card */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-white p-6 sm:p-8 text-[#1E293B] shadow-2xl ring-1 ring-white/20">
+            <div className="rounded-2xl border border-white/20 bg-white/95 backdrop-blur-md p-6 sm:p-8 text-[#1E293B] shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
               <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
-                  <h2 className="text-xl font-extrabold tracking-tight text-[#0F172A]">
-                    Get a Quote in 24 Hours
+                  <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A]">
+                    Get a Quote in{" "}
+                    <span className="italic text-[#4BB5C1]">24 Hours</span>
                   </h2>
                   <p className="mt-1 text-xs text-slate-500">
                     Fast proposal &amp; staffing plan from our Chennai desk.
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#56C5C5]/15 px-2.5 py-1 text-[11px] font-bold text-[#2B3278]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#56C5C5]/30 bg-[#56C5C5]/15 px-2.5 py-1 text-[11px] font-bold text-[#2B3278]">
                   <Clock className="h-3 w-3 text-[#4BB5C1]" />
                   24h
                 </span>
@@ -223,7 +224,7 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
                       <AlertCircle className="h-7 w-7 text-amber-600" />
                     )}
                   </div>
-                  <h3 className="mt-3.5 text-lg font-bold text-[#0F172A]">
+                  <h3 className="font-display mt-3.5 text-2xl font-bold tracking-tight text-[#0F172A]">
                     {submissionResult.delivered
                       ? "Callback Request Sent!"
                       : "Email Delivery Needs Action"}

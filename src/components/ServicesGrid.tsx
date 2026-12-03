@@ -46,11 +46,13 @@ export default function ServicesGrid({
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#2B3278] shadow-2xs ring-1 ring-[#928AC0]/25">
-              Our Services
+              Our Core Services
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-4xl">
+            <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-5xl leading-[1.08]">
               End-to-End Event &amp;{" "}
-              <span className="text-brand-gradient">Manpower Pillars</span>
+              <span className="italic text-[#56C5C5] font-semibold">
+                Manpower Pillars
+              </span>
             </h2>
             <p className="mt-3 text-base md:text-[17px] leading-relaxed font-normal text-[#332B52]">
               Six integrated capabilities built to deliver seamless execution
@@ -97,7 +99,7 @@ export default function ServicesGrid({
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="mt-6 text-xl font-bold tracking-tight text-[#261E47]">
+                  <h3 className="font-display mt-6 text-2xl font-bold tracking-tight text-[#261E47]">
                     {service.title}
                   </h3>
                   <p className="mt-2.5 text-sm md:text-[15px] leading-relaxed font-normal text-[#332B52]">

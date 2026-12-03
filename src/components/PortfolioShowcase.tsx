@@ -132,9 +132,11 @@ export default function PortfolioShowcase({
           <span className="inline-flex items-center gap-2 rounded-full bg-[#E5E2F3] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#2B3278]">
             OUR WORK
           </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-4xl">
+          <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-5xl leading-[1.08]">
             Our Event Management{" "}
-            <span className="text-brand-gradient">Portfolio</span>
+            <span className="italic text-[#56C5C5] font-semibold">
+              Portfolio
+            </span>
           </h2>
           <p className="mt-3 text-base md:text-[17px] leading-relaxed font-normal text-[#332B52]">
             A glimpse into the corporate summits, brand activations, stage
@@ -148,7 +150,7 @@ export default function PortfolioShowcase({
           {PORTFOLIO_ITEMS.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#928AC0]/25 bg-[#F7F6FB]/70 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#56C5C5]/70 hover:bg-white hover:shadow-xl"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[#928AC0]/25 bg-[#F7F6FB]/80 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#56C5C5]/70 hover:bg-white hover:shadow-xl"
             >
               {/* Event Photo */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#261E47]">
@@ -169,7 +171,7 @@ export default function PortfolioShowcase({
                   <span className="inline-flex items-center rounded-full bg-[#56C5C5]/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#2B3278]">
                     {item.tag}
                   </span>
-                  <h3 className="mt-3.5 text-xl font-bold tracking-tight text-[#261E47] group-hover:text-[#2B3278] transition-colors">
+                  <h3 className="font-display mt-3.5 text-2xl font-bold tracking-tight text-[#261E47] group-hover:text-[#2B3278] transition-colors">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm md:text-[15px] leading-relaxed font-normal text-[#332B52]">
@@ -237,7 +239,7 @@ export default function PortfolioShowcase({
 
               <h3
                 id="portfolio-modal-title"
-                className="mt-3 text-2xl font-bold tracking-tight text-[#261E47]"
+                className="font-display mt-3 text-3xl font-bold tracking-tight text-[#261E47]"
               >
                 {activeProject.title}
               </h3>

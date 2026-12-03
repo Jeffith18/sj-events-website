@@ -14,7 +14,7 @@ function ClientLogoCard({ client }: { client: ClientItem }) {
   return (
     <div
       title={client.name}
-      className="bg-white rounded-xl border border-slate-100 shadow-sm px-6 py-4 flex items-center justify-center h-24 w-44 shrink-0 hover:shadow-md hover:border-[#56C5C5]/60 transition-all duration-200"
+      className="bg-white rounded-xl border border-slate-100 shadow-sm px-6 py-4 flex items-center justify-center h-24 w-44 shrink-0 hover:-translate-y-1 hover:shadow-lg hover:border-[#56C5C5]/60 transition-all duration-300"
     >
       <Image
         src={client.logoSrc}
@@ -85,9 +85,11 @@ export default function ClientsShowcase() {
             <Building2 className="h-3.5 w-3.5 text-[#6A4C9C]" />
             Esteemed Clients
           </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-4xl">
-            Trusted by leading organizations{" "}
-            <span className="text-brand-gradient">across industries</span>
+          <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-5xl leading-[1.08]">
+            Brands That Trust Our{" "}
+            <span className="italic text-[#56C5C5] font-semibold">
+              Craft &amp; Precision
+            </span>
           </h2>
           <p className="mt-3 text-base md:text-[17px] leading-relaxed font-normal text-[#332B52]">
             Delivering high-trust event management and large-scale manpower

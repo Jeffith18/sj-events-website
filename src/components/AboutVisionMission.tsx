@@ -24,13 +24,13 @@ export default function AboutVisionMission() {
         {/* About Us Row */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#E5E2F3] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#2B3278]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#928AC0]/25 bg-[#E5E2F3]/80 backdrop-blur-xs px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#2B3278]">
               <Building className="h-3.5 w-3.5 text-[#6A4C9C]" />
               {ABOUT_COPY.eyebrow}
             </div>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-4xl">
+            <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-[#261E47] sm:text-5xl leading-[1.08]">
               {ABOUT_COPY.headingPrefix}{" "}
-              <span className="text-brand-gradient">
+              <span className="italic text-[#56C5C5] font-semibold">
                 {ABOUT_COPY.headingHighlight}
               </span>
             </h2>
@@ -48,18 +48,19 @@ export default function AboutVisionMission() {
 
           {/* Regional Coverage & Capabilities Card */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#928AC0]/30 bg-[#E5E2F3]/65 p-6 sm:p-8 shadow-xs">
+            <div className="rounded-2xl border border-[#928AC0]/30 bg-[#E5E2F3]/75 backdrop-blur-md p-6 sm:p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
               <div className="border-b border-[#928AC0]/25 pb-4">
                 <span className="text-xs font-bold uppercase tracking-widest text-[#6A4C9C]">
                   Regional Footprint
                 </span>
-                <h3 className="mt-1 text-xl font-bold tracking-tight text-[#261E47]">
-                  Built in Chennai. Trusted Across South India.
+                <h3 className="font-display mt-1 text-2xl font-bold tracking-tight text-[#261E47]">
+                  Built in Chennai. Trusted Across{" "}
+                  <span className="italic text-[#56C5C5]">South India.</span>
                 </h3>
               </div>
 
               <div className="mt-5 space-y-4">
-                <div className="flex items-start gap-3.5 rounded-xl bg-white/80 p-3.5 border border-[#928AC0]/20">
+                <div className="flex items-start gap-3.5 rounded-xl bg-white/85 backdrop-blur-xs p-3.5 border border-[#928AC0]/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white">
                     <MapPin className="h-4 w-4" />
                   </div>
@@ -112,14 +113,16 @@ export default function AboutVisionMission() {
         <div id="vision-mission" className="scroll-mt-24 mt-16 sm:mt-20">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#6A4C9C]">
-                Purpose &amp; Direction
-              </span>
-              <h3 className="mt-1.5 text-2xl font-bold tracking-tight text-[#261E47] sm:text-3xl">
-                Our Vision &amp;{" "}
-                <span className="text-brand-gradient">Mission</span>
-              </h3>
-            </div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#6A4C9C]">
+                  Purpose &amp; Direction
+                </span>
+                <h3 className="font-display mt-1.5 text-3xl font-bold tracking-tight text-[#261E47] sm:text-4xl">
+                  Our Vision &amp;{" "}
+                  <span className="italic text-[#56C5C5] font-semibold">
+                    Mission
+                  </span>
+                </h3>
+              </div>
 
             {/* Interactive Toggle Pills */}
             <div
@@ -163,10 +166,10 @@ export default function AboutVisionMission() {
             <div
               onClick={() => setActiveFocus("vision")}
               onMouseEnter={() => setActiveFocus("vision")}
-              className={`group cursor-pointer rounded-2xl p-7 sm:p-8 transition-all duration-300 ${
+              className={`group cursor-pointer rounded-2xl p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${
                 activeFocus === "vision"
-                  ? "bg-twilight-network text-white ring-2 ring-[#56C5C5] shadow-xl -translate-y-1"
-                  : "bg-[#E5E2F3]/70 text-[#261E47] border border-[#928AC0]/35 hover:border-[#6A4C9C]/60"
+                  ? "bg-twilight-network text-white border border-white/15 backdrop-blur-md ring-2 ring-[#56C5C5] shadow-xl -translate-y-1"
+                  : "bg-[#E5E2F3]/75 backdrop-blur-xs text-[#261E47] border border-[#928AC0]/35 hover:border-[#6A4C9C]/60"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -182,7 +185,7 @@ export default function AboutVisionMission() {
                 <span
                   className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
                     activeFocus === "vision"
-                      ? "bg-white/10 text-[#56C5C5]"
+                      ? "bg-white/10 text-[#56C5C5] border border-white/15"
                       : "bg-white/80 text-[#6A4C9C]"
                   }`}
                 >
@@ -190,7 +193,7 @@ export default function AboutVisionMission() {
                 </span>
               </div>
 
-              <h4 className="mt-6 text-2xl font-bold tracking-tight">
+              <h4 className="font-display mt-6 text-3xl font-bold tracking-tight">
                 {VISION_MISSION.vision.title}
               </h4>
               <p
@@ -209,7 +212,7 @@ export default function AboutVisionMission() {
                     key={pillar}
                     className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold ${
                       activeFocus === "vision"
-                        ? "bg-white/10 text-[#ECE9F6]"
+                        ? "bg-white/10 text-[#ECE9F6] border border-white/10"
                         : "bg-white/85 text-[#261E47]"
                     }`}
                   >
@@ -224,10 +227,10 @@ export default function AboutVisionMission() {
             <div
               onClick={() => setActiveFocus("mission")}
               onMouseEnter={() => setActiveFocus("mission")}
-              className={`group cursor-pointer rounded-2xl p-7 sm:p-8 transition-all duration-300 ${
+              className={`group cursor-pointer rounded-2xl p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${
                 activeFocus === "mission"
-                  ? "bg-twilight-network text-white ring-2 ring-[#56C5C5] shadow-xl -translate-y-1"
-                  : "bg-[#E5E2F3]/70 text-[#261E47] border border-[#928AC0]/35 hover:border-[#6A4C9C]/60"
+                  ? "bg-twilight-network text-white border border-white/15 backdrop-blur-md ring-2 ring-[#56C5C5] shadow-xl -translate-y-1"
+                  : "bg-[#E5E2F3]/75 backdrop-blur-xs text-[#261E47] border border-[#928AC0]/35 hover:border-[#6A4C9C]/60"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -243,7 +246,7 @@ export default function AboutVisionMission() {
                 <span
                   className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
                     activeFocus === "mission"
-                      ? "bg-white/10 text-[#56C5C5]"
+                      ? "bg-white/10 text-[#56C5C5] border border-white/15"
                       : "bg-white/80 text-[#6A4C9C]"
                   }`}
                 >
@@ -251,7 +254,7 @@ export default function AboutVisionMission() {
                 </span>
               </div>
 
-              <h4 className="mt-6 text-2xl font-bold tracking-tight">
+              <h4 className="font-display mt-6 text-3xl font-bold tracking-tight">
                 {VISION_MISSION.mission.title}
               </h4>
               <p
