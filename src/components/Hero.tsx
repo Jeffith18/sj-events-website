@@ -150,14 +150,13 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
               unoptimized
               priority={index === 0}
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-[50%_25%] brightness-105 contrast-105"
             />
           </div>
         ))}
-        {/* Dark Twilight-Purple Overlay for Crisp Headline & Card Readability */}
-        <div className="absolute inset-0 bg-[#18132E]/70" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#14102B]/80 via-[#18132E]/50 to-[#14102B]/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#121024]/75 via-transparent to-[#121024]/30" />
+        {/* Light Directional Twilight Scrim: clear subject visibility center/right, readable left text */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#18132E]/75 via-[#18132E]/35 to-[#18132E]/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#18132E]/35 via-transparent to-transparent" />
       </div>
 
       {/* Foreground Hero Content */}
@@ -165,7 +164,7 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
           <div className="lg:col-span-7 animate-fade-in-up">
-            <h1 className="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[4rem] lg:leading-[1.06]">
+            <h1 className="font-display text-4xl font-semibold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-5xl lg:text-[4rem] lg:leading-[1.06]">
               Trusted{" "}
               <span className="italic font-semibold text-[#56C5C5]">
                 Event Management &amp; Manpower
@@ -173,7 +172,7 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
               Partner in Chennai
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base md:text-[17px] leading-relaxed font-normal text-white/85">
+            <p className="mt-6 max-w-2xl text-base md:text-[17px] leading-relaxed font-normal text-white/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
               Established in 2017 in Chennai, delivering seamless corporate
               events, large-scale manpower deployment, and brand activations
               across Tamil Nadu, Kerala, and Karnataka.
