@@ -22,30 +22,33 @@ import InquiryHandoffActions from "@/components/InquiryHandoffActions";
 
 /**
  * HERO_SLIDES
- * Swap any `imageUrl` below with local photos in `public/hero/` (e.g. "/hero/slide-1.jpg")
- * or high-resolution event photography URLs to customize the full-bleed hero background slider.
+ * Real SJ Events hospitality, venue operations, stage production, and brand activation photos
+ * served from `public/hero/`.
  */
 const HERO_SLIDES = [
   {
-    id: "conference-stage",
-    imageUrl:
-      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1920&q=80",
-    alt: "Large corporate conference and event stage with lighting and audience",
-    label: "Corporate Conferences & Summits",
+    id: "hospitality-suit-crew",
+    imageUrl: "/hero/hero-1.jpg",
+    alt: "SJ Events formal suit hospitality and event management crew indoors",
+    label: "Formal Hospitality & Executive Event Crew",
   },
   {
-    id: "corporate-gala",
-    imageUrl:
-      "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1920&q=80",
-    alt: "Corporate team gala and banquet hall event gathering",
-    label: "Corporate Galas & Annual Meets",
+    id: "sri-senthur-mahall-crew",
+    imageUrl: "/hero/hero-2.jpg",
+    alt: "SJ Events uniformed manpower team outside Sri Senthur Mahall",
+    label: "On-Ground Venue & Wedding Operations",
   },
   {
-    id: "brand-activation",
-    imageUrl:
-      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1920&q=80",
-    alt: "Exhibition, brand activation, and event management setup",
-    label: "Brand Activations & Exhibitions",
+    id: "v30-stage-production",
+    imageUrl: "/hero/hero-3.png",
+    alt: "V★30 floral and stage production setup managed by SJ Events",
+    label: "Floral & Stage Production Setup",
+  },
+  {
+    id: "fashion-activation-crew",
+    imageUrl: "/hero/hero-4.png",
+    alt: "SJ Events exhibition and fashion activation crew indoors",
+    label: "Exhibition & Brand Activation Crew",
   },
 ];
 
@@ -130,12 +133,14 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
       className="relative min-h-[88vh] flex flex-col justify-center bg-[#14102B] text-white overflow-hidden"
     >
       {/* Full-Bleed Background Photo Carousel */}
-      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         {HERO_SLIDES.map((slide, index) => (
           <div
             key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              index === activeSlide ? "opacity-100" : "opacity-0"
+            className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
+              index === activeSlide
+                ? "opacity-100 scale-105"
+                : "opacity-0 scale-100"
             }`}
           >
             <Image
@@ -149,9 +154,10 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
             />
           </div>
         ))}
-        {/* Dark Twilight-Purple / Charcoal Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#14102B]/90 via-[#1C1638]/75 to-[#14102B]/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#121024]/85 via-transparent to-[#121024]/30" />
+        {/* Dark Twilight-Purple Overlay for Crisp Headline & Card Readability */}
+        <div className="absolute inset-0 bg-[#18132E]/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#14102B]/80 via-[#18132E]/50 to-[#14102B]/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#121024]/75 via-transparent to-[#121024]/30" />
       </div>
 
       {/* Foreground Hero Content */}
